@@ -9,12 +9,12 @@ _Last updated: 26 November 2026_
 ---
 
 ## Handover to the client's accounts (started 26 Nov 2026)
-Everything moves to accounts under the client's new email. **Vercel is replaced by Cloudflare Pages**; the code is ready for it (`client/functions/`, `client/public/_headers`, `404.html`; `vercel.json` removed). Full steps: `docs/SETUP_GUIDE.md`. The older Vercel steps further down are superseded.
+Everything moves to accounts under the client's new email. **Vercel is replaced by Cloudflare.** The site runs as a Cloudflare **Worker with static assets** (`client/wrangler.jsonc`, `client/worker/index.js`); the same handlers also work on Pages (`client/functions/`). `vercel.json` removed. Full steps: `docs/SETUP_GUIDE.md`. The older Vercel steps further down are superseded.
 - [ ] Commit, add the client repo as a remote and push: `git remote add client git@github.com:qelite/qelite.git` → `git push client main`. Keep it **private**.
 - [ ] MongoDB Atlas (client account): new M0 cluster in Singapore, user `qelite-api`, network `0.0.0.0/0`. Copy the data across with `SOURCE_URI=<my URI> TARGET_URI=<client URI> npm run copy-db --prefix server -- --dry-run`, then without `--dry-run` (`server/scripts/copy-database.mjs`). It also lists images still on my Cloudinary.
 - [ ] Cloudinary (client account): new `CLOUDINARY_URL`. Any images already uploaded to my Cloudinary must be re-uploaded (or migrated) before I close mine, or they break.
 - [ ] Render (client account): New → Blueprint from the client repo. Set `MONGODB_URI`, `CLOUDINARY_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`; copy the generated `PROXY_SECRET`. Note the service URL.
-- [ ] Cloudflare (client account): add `qelite.in` (nameservers at the registrar, keep MX records), Pages project from the repo (root `client`, build `npm run build`, output `dist`), variables `API_ORIGIN`, `PROXY_SECRET`, `NODE_VERSION=22`; custom domains `www.qelite.in` + `qelite.in`, redirect apex → www.
+- [ ] Cloudflare (client account): add `qelite.in` (nameservers at the registrar, keep MX records), Worker `qelite` from the repo (root `client`, build `npm run build`, deploy `npx wrangler deploy`); build variables `API_ORIGIN`, `NODE_VERSION=22`; runtime variables `API_ORIGIN`, `PROXY_SECRET`; custom domains `www.qelite.in` + `qelite.in`, redirect apex → www. (Nameservers already on Cloudflare since 27 Nov.)
 - [ ] Deploy hook from Cloudflare → `DEPLOY_HOOK_URL` on Render.
 - [ ] Test: `/api/health` through the site (`https://www.qelite.in/api/health`), admin sign-in, publish → live, test certificate, contact form.
 - [ ] Then shut down mine: old Render service, old Vercel project, old Atlas cluster, `qelite-api` key on my Cloudinary. Search Console / Bing verified on the client's Google account.
@@ -154,7 +154,7 @@ Full list in **`docs/CLIENT_INPUTS.md`**. The account and domain items are under
 | Admin certificate screens | `client/src/admin/pages/Certificates.jsx`, `CertificateForm.jsx`, `CertificatePrint.jsx` |
 | Build-time content fetch (`builtin` option) | `client/scripts/fetch-snapshot.mjs` |
 | Render config | `render.yaml` |
-| Cloudflare Pages `/api` forwarding and admin routing | `client/functions/api/[[path]].js`, `client/functions/admin/[[path]].js`, `client/public/_headers` |
+| Cloudflare Worker: `/api` forwarding and admin routing | `client/wrangler.jsonc`, `client/worker/index.js`, `client/functions/api/[[path]].js`, `client/functions/admin/[[path]].js`, `client/public/_headers` |
 | Design and architecture background | `docs/REFERENCE_NOTES.md` |
 
 ## Running locally

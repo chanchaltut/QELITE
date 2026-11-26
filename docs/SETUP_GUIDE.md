@@ -68,30 +68,32 @@ Only needed for uploading images for the website (logo, signature, seals, photos
 
 On its first start, the API copies all current website content into the database and creates your admin account.
 
-## 4. Cloudflare Pages — the website
+## 4. Cloudflare — the website (a Worker with static assets)
 
-1. Sign in at **dash.cloudflare.com** → **Workers & Pages → Create → Pages → Connect to Git** → pick the repository.
-2. Build settings:
+1. **dash.cloudflare.com → Workers & Pages → Create → Import a repository** → pick the repository. The Worker must be named **`qelite`**, the same as `name` in `client/wrangler.jsonc`.
+2. **Settings → Builds → Build configuration:**
    | Setting | Value |
    |---|---|
-   | Production branch | `main` |
-   | Framework preset | None |
-   | Root directory | `client` |
    | Build command | `npm run build` |
-   | Build output directory | `dist` |
-3. **Variables and Secrets** (Production, and Preview if you use previews):
+   | Deploy command | `npx wrangler deploy` |
+   | Root directory | `client` |
+   | Production branch | `main` |
+3. **Settings → Builds → Build variables and secrets** (used while building):
    | Name | Value |
    |---|---|
    | `API_ORIGIN` | the Render address from step 3, e.g. `https://qelite-api.onrender.com` |
-   | `PROXY_SECRET` | copy `PROXY_SECRET` from Render → Environment (type: Secret) |
    | `NODE_VERSION` | `22` |
-   - **Deploying the website before the API?** Also add `CONTENT_API_URL` = `builtin`. The site then builds with its built-in content. Delete it once step 3 is done; until then the Verify page, forms and admin panel won't work.
-   - `client/functions/api/[[path]].js` forwards `/api/*` to `API_ORIGIN`, and `client/functions/admin/[[path]].js` serves the admin panel. They deploy automatically with the site.
-4. **Save and Deploy.** The first build takes 2–3 minutes.
-5. **Settings → Builds → Deploy hooks → Add** → name `admin-publish`, branch `main` → copy the URL.
-6. **Render → your service → Environment** → add **`DEPLOY_HOOK_URL`** = that URL → *Save changes* (Render restarts the API).
-7. **Custom domains** → add `www.qelite.in`, then `qelite.in`.
-   - Easiest: add `qelite.in` to the same Cloudflare account (**Add a domain**, Free plan) and change the nameservers at the registrar to the two Cloudflare gives you. Before switching, check that Cloudflare imported the **MX/TXT records** for the `contact@qelite.in` mailbox, or email stops.
+   - **Deploying the website before the API?** Add `CONTENT_API_URL` = `builtin` here instead of `API_ORIGIN`. Remove it once step 3 is done.
+4. **Settings → Variables and secrets** (used by the live site):
+   | Name | Type | Value |
+   |---|---|---|
+   | `API_ORIGIN` | Text | the same Render address |
+   | `PROXY_SECRET` | Secret | copy `PROXY_SECRET` from Render → Environment |
+   - `client/worker/index.js` forwards `/api/*` to `API_ORIGIN` and serves the admin panel; everything else is served from `dist/`. `keep_vars` in `wrangler.jsonc` stops each deploy from deleting these.
+5. **Deployments → Retry / New deployment** (or push a commit). The build takes 2–3 minutes.
+6. **Settings → Builds → Deploy hooks** → name `admin-publish`, branch `main` → copy the URL. In **Render → Environment** add **`DEPLOY_HOOK_URL`** = that URL → *Save changes*.
+7. **Settings → Domains & Routes → Add → Custom domain** → add `www.qelite.in`, then `qelite.in`.
+   - The domain must be on the same Cloudflare account first: add `qelite.in` (**Add a domain**, Free plan) and change the nameservers at the registrar to the two Cloudflare gives you. Before switching, check that Cloudflare imported the **MX/TXT records** for the `contact@qelite.in` mailbox, or email stops.
    - Then **Rules → Redirect Rules** → redirect `qelite.in/*` to `https://www.qelite.in/${1}` (301), so there is one address for search engines.
    - If the address ever changes, update it in three places: Cloudflare custom domains, admin → *Site settings → Website address*, and `SITE_URL` on Render.
 
@@ -137,9 +139,9 @@ Without a verified domain, Resend only delivers to the email you signed up with.
 
 | Symptom | Fix |
 |---|---|
-| Admin shows "Can't reach the server" | Open `…onrender.com/api/health`. If it's asleep, wait a minute. Check `API_ORIGIN` in Cloudflare Pages has the right Render URL, then retry the latest deployment. |
-| Certificate look-ups say "too many requests" for everyone | `PROXY_SECRET` differs between Render and Cloudflare Pages (or is missing in one). Make them identical and redeploy both. |
-| Publish says "rebuild isn't set up" | `DEPLOY_HOOK_URL` is missing on Render (step 4.5–4.6). |
+| Admin shows "Can't reach the server" | Open `…onrender.com/api/health`. If it's asleep, wait a minute. Check `API_ORIGIN` in Cloudflare (Variables and secrets, and Build variables) has the right Render URL, then retry the latest deployment. |
+| Certificate look-ups say "too many requests" for everyone | `PROXY_SECRET` differs between Render and Cloudflare (or is missing in one). Make them identical and redeploy both. |
+| Publish says "rebuild isn't set up" | `DEPLOY_HOOK_URL` is missing on Render (step 4.6). |
 | A Cloudflare build failed after publishing | The live site is unaffected — Cloudflare keeps the previous version. The build log shows the reason (usually the API was down). In the admin panel → *Publish history → Rebuild website*. |
 | Owner forgot their password | Render → Environment → add `RESET_ADMIN_PASSWORD` = a new password (10+ characters), with `ADMIN_EMAIL` set to their email. Save, sign in, then **delete** `RESET_ADMIN_PASSWORD`. |
 | Bad content was published | Admin → *Publish history* → **Restore** an earlier version. |
@@ -149,7 +151,7 @@ Without a verified domain, Resend only delivers to the email you signed up with.
 
 | Service | Plan | Cost |
 |---|---|---|
-| Cloudflare Pages | Free | Free (500 builds/month; 100,000 `/api` requests/day) |
+| Cloudflare Workers | Free | Free (100,000 Worker requests/day; static pages don't count) |
 | Render | Free (or Starter for always-on) | Free / $7 per month |
 | MongoDB Atlas | M0 | Free (512 MB, enough for well over a hundred certificate PDFs). Upgrade to a paid tier for automatic backups once the register holds real certificates. |
 | Cloudinary | Free | Free (25 credits/month) |

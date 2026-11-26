@@ -39,7 +39,7 @@ export const config = {
     resendKey: env.RESEND_API_KEY || '',
     from: env.EMAIL_FROM || 'QELITE Website <onboarding@resend.dev>',
   },
-  // Cloudflare Pages deploy hook (Settings → Builds → Deploy hooks). VERCEL_DEPLOY_HOOK_URL
+  // Cloudflare deploy hook (Worker → Settings → Builds → Deploy hooks). VERCEL_DEPLOY_HOOK_URL
   // is still read so an older setup keeps working.
   deployHookUrl: env.DEPLOY_HOOK_URL || env.VERCEL_DEPLOY_HOOK_URL || '',
   // Shared with the Cloudflare Pages /api forwarding: proves that the visitor IP it sends
@@ -49,9 +49,9 @@ export const config = {
   indexNowKey: env.INDEXNOW_KEY ?? '3ffb6c319ed601316a4e8458050ed836',
 };
 
-const HOOK_RE = /^https:\/\/(api\.cloudflare\.com\/client\/v4\/pages\/webhooks\/deploy_hooks\/|api\.vercel\.com\/v1\/integrations\/deploy\/)/;
+const HOOK_RE = /^https:\/\/(api\.cloudflare\.com\/client\/v4\/(pages\/webhooks|workers\/builds)\/deploy_hooks\/|api\.vercel\.com\/v1\/integrations\/deploy\/)/;
 if (config.deployHookUrl && !HOOK_RE.test(config.deployHookUrl)) {
-  console.warn('[config] DEPLOY_HOOK_URL does not look like a Cloudflare Pages deploy hook (https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/...).');
+  console.warn('[config] DEPLOY_HOOK_URL does not look like a Cloudflare deploy hook (https://api.cloudflare.com/client/v4/workers/builds/deploy_hooks/...).');
 }
 if (config.production && !config.deployHookUrl) {
   console.warn('[config] DEPLOY_HOOK_URL is not set — publishing from the admin panel will NOT update the website.');

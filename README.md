@@ -11,7 +11,7 @@ The public website, admin panel and online certificate register for QELITE (www.
 
 ## Project structure
 ```
-client/    Website + admin panel (React, Vite, Tailwind) — Cloudflare Pages (root directory: client; /api forwarding in client/functions)
+client/    Website + admin panel (React, Vite, Tailwind) — Cloudflare Worker with static assets (root directory: client; client/wrangler.jsonc, /api forwarding in client/worker + client/functions)
 server/    API: website management + certificate register (Node, Express, MongoDB) — Render (Root Directory: server)
 shared/    schema.js (website content model) and certificates.js (certificate rules), used by both
 docs/      Setup guide, admin guide, client inputs, reference notes

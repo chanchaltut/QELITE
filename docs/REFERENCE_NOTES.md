@@ -5,10 +5,10 @@ QELITE started from the Mishra and Associates codebase (same agency, Code Hyphen
 ## 1. Kept from Mishra and Associates
 
 ### Architecture (unchanged)
-- **client/**: React 18 + Vite + Tailwind + React Router + react-helmet-async, on Cloudflare Pages (`client/functions` forwards `/api` to Render). Every public route is prerendered to static HTML at build time (`scripts/prerender.mjs`) and hydrated in the browser.
+- **client/**: React 18 + Vite + Tailwind + React Router + react-helmet-async, on Cloudflare as a Worker with static assets (`client/wrangler.jsonc`; `client/worker/index.js` forwards `/api` to Render and serves `/admin`). Every public route is prerendered to static HTML at build time (`scripts/prerender.mjs`) and hydrated in the browser.
 - **server/**: Node + Express + MongoDB (Mongoose), on Render. Handles auth (JWT in an httpOnly cookie, lockout after 5 failed attempts, CSRF header), content drafts and publishing, the form inbox, the media library (Cloudinary), users and the audit log.
 - **shared/schema.js**: one content model. It drives the admin forms, the API validation and the build-time validation. Add a field there and the admin form appears automatically.
-- **Publish flow**: an editor saves drafts and presses **Publish**. The API stores a versioned snapshot and calls the Cloudflare Pages deploy hook. The build fetches and validates the snapshot, then bundles it into the site. If anything fails, the previous deployment stays live. Every publish can be rolled back.
+- **Publish flow**: an editor saves drafts and presses **Publish**. The API stores a versioned snapshot and calls the Cloudflare deploy hook. The build fetches and validates the snapshot, then bundles it into the site. If anything fails, the previous deployment stays live. Every publish can be rolled back.
 - **Fallbacks**: every value is merged field by field over the defaults in `client/src/data/` (`lib/content.js → conform()`). Every page section sits in an error boundary (`SafeSection`). `[Bracketed]` text is a placeholder: it is hidden on the live site and highlighted in Review mode.
 
 ### Design language (kept as the agency's "feel")

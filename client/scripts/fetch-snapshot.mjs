@@ -16,12 +16,13 @@ import { validateSnapshot } from '../../shared/schema.js';
 
 // On the host the production API is the default, so a missing CONTENT_API_URL can
 // never quietly replace the published content with the built-in defaults.
-const ON_HOST = Boolean(process.env.CF_PAGES);
+// CF_PAGES: Cloudflare Pages build · WORKERS_CI: Cloudflare Workers build
+const ON_HOST = Boolean(process.env.CF_PAGES || process.env.WORKERS_CI);
 const PRODUCTION_API = (process.env.API_ORIGIN || '').trim();
 const SETTING = (process.env.CONTENT_API_URL || '').trim();
 const BUILTIN = /^(builtin|built-in|off|none)$/i.test(SETTING);
 if (ON_HOST && !BUILTIN && !SETTING && !PRODUCTION_API) {
-  throw new Error('[content] Set API_ORIGIN (the Render address) in Cloudflare Pages → Settings → Variables and Secrets, or CONTENT_API_URL=builtin until the API exists.');
+  throw new Error('[content] Set API_ORIGIN (the Render address) in Cloudflare → your Worker → Settings → Builds → Build variables and secrets, or CONTENT_API_URL=builtin there until the API exists.');
 }
 const API = BUILTIN ? '' : (SETTING || (ON_HOST ? PRODUCTION_API : '')).replace(/\/$/, '');
 const soft = process.argv.includes('--soft');
@@ -94,7 +95,7 @@ async function main() {
     console.error(`[content] ${err.message}. Build stopped so the current live site stays as it is.`);
     console.error(
       `[content] Check that the API is deployed and ${API}/api/health shows {"ok":true}. ` +
-        'If the Render service has a different address, update API_ORIGIN in Cloudflare Pages → Settings → Variables and Secrets. ' +
+        'If the Render service has a different address, update API_ORIGIN in Cloudflare (Settings → Builds → Build variables, and Settings → Variables and secrets). ' +
         'Until the API exists, set CONTENT_API_URL=builtin there to build with the built-in content.'
     );
     process.exit(1);

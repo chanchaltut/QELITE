@@ -18,7 +18,17 @@ import { validateSnapshot } from '../../shared/schema.js';
 // never quietly replace the published content with the built-in defaults.
 // CF_PAGES: Cloudflare Pages build · WORKERS_CI: Cloudflare Workers build
 const ON_HOST = Boolean(process.env.CF_PAGES || process.env.WORKERS_CI);
-const PRODUCTION_API = (process.env.API_ORIGIN || '').trim();
+// The Render address: a build variable if set, otherwise "vars.API_ORIGIN" in wrangler.jsonc
+function wranglerApiOrigin() {
+  try {
+    const text = fs.readFileSync(new URL('../wrangler.jsonc', import.meta.url), 'utf8');
+    const json = JSON.parse(text.split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n'));
+    return json?.vars?.API_ORIGIN || '';
+  } catch {
+    return '';
+  }
+}
+const PRODUCTION_API = (process.env.API_ORIGIN || wranglerApiOrigin()).trim();
 const SETTING = (process.env.CONTENT_API_URL || '').trim();
 const BUILTIN = /^(builtin|built-in|off|none)$/i.test(SETTING);
 if (ON_HOST && !BUILTIN && !SETTING && !PRODUCTION_API) {

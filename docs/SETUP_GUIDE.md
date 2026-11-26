@@ -78,18 +78,15 @@ On its first start, the API copies all current website content into the database
    | Deploy command | `npx wrangler deploy` |
    | Root directory | `client` |
    | Production branch | `main` |
-3. **Settings → Builds → Build variables and secrets** (used while building):
-   | Name | Value |
-   |---|---|
-   | `API_ORIGIN` | the Render address from step 3, e.g. `https://qelite-api.onrender.com` |
-   | `NODE_VERSION` | `22` |
-   - **Deploying the website before the API?** Add `CONTENT_API_URL` = `builtin` here instead of `API_ORIGIN`. Remove it once step 3 is done.
-4. **Settings → Variables and secrets** (used by the live site):
-   | Name | Type | Value |
-   |---|---|---|
-   | `API_ORIGIN` | Text | the same Render address |
-   | `PROXY_SECRET` | Secret | copy `PROXY_SECRET` from Render → Environment |
-   - `client/worker/index.js` forwards `/api/*` to `API_ORIGIN` and serves the admin panel; everything else is served from `dist/`. `keep_vars` in `wrangler.jsonc` stops each deploy from deleting these.
+3. **The Render address** is in `client/wrangler.jsonc` (`vars.API_ORIGIN`), so every build and deploy already knows it. If the Render service ever moves, change it there and push. Optionally add `NODE_VERSION` = `22` under **Settings → Builds → Build variables and secrets**.
+   - **Deploying the website before the API?** Add `CONTENT_API_URL` = `builtin` there. Remove it once step 3 is done.
+4. **`PROXY_SECRET`** (the same value as on Render) must be a **runtime Secret** of the Worker. If the dashboard says *"Variables cannot be added to a Worker that only has static assets"*, set it from a terminal signed in to the client's Cloudflare account:
+   ```bash
+   cd client
+   npx wrangler login
+   npx wrangler secret put PROXY_SECRET     # paste the value from Render
+   ```
+   Check: `https://www.qelite.in/api/health` must show `"proxy":"trusted"`. `no-secret-sent` means the Worker doesn't have it; `secret-mismatch` means the two values differ.
 5. **Deployments → Retry / New deployment** (or push a commit). The build takes 2–3 minutes.
 6. **Settings → Builds → Deploy hooks** → name `admin-publish`, branch `main` → copy the URL. In **Render → Environment** add **`DEPLOY_HOOK_URL`** = that URL → *Save changes*.
 7. **Settings → Domains & Routes → Add → Custom domain** → add `www.qelite.in`, then `qelite.in`.
@@ -140,7 +137,7 @@ Without a verified domain, Resend only delivers to the email you signed up with.
 | Symptom | Fix |
 |---|---|
 | Admin shows "Can't reach the server" | Open `…onrender.com/api/health`. If it's asleep, wait a minute. Check `API_ORIGIN` in Cloudflare (Variables and secrets, and Build variables) has the right Render URL, then retry the latest deployment. |
-| Certificate look-ups say "too many requests" for everyone | `PROXY_SECRET` differs between Render and Cloudflare (or is missing in one). Make them identical and redeploy both. |
+| Certificate look-ups say "too many requests" for everyone, or `/api/health` doesn't show `"proxy":"trusted"` | `PROXY_SECRET` is missing on the Worker or differs from Render's. Set it with `npx wrangler secret put PROXY_SECRET` (step 4.4). |
 | Publish says "rebuild isn't set up" | `DEPLOY_HOOK_URL` is missing on Render (step 4.6). |
 | A Cloudflare build failed after publishing | The live site is unaffected — Cloudflare keeps the previous version. The build log shows the reason (usually the API was down). In the admin panel → *Publish history → Rebuild website*. |
 | Owner forgot their password | Render → Environment → add `RESET_ADMIN_PASSWORD` = a new password (10+ characters), with `ADMIN_EMAIL` set to their email. Save, sign in, then **delete** `RESET_ADMIN_PASSWORD`. |

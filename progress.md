@@ -19,6 +19,12 @@ Everything moves to accounts under the client's new email. **Vercel is replaced 
 - [ ] Test: `/api/health` through the site (`https://www.qelite.in/api/health`), admin sign-in, publish → live, test certificate, contact form.
 - [ ] Then shut down mine: old Render service, old Vercel project, old Atlas cluster, `qelite-api` key on my Cloudinary. Search Console / Bing verified on the client's Google account.
 
+## 27 November 2026: live on the client's accounts
+- `www.qelite.in` runs on the client's Cloudflare Worker `qelite` (static assets + `/api` forwarding), API on the client's Render `https://qelite-api.onrender.com`, database copied to the client's Atlas (`qelite`), images on the client's Cloudinary, contact alerts via the client's Resend (domain verified), mail for `contact@qelite.in` via ImprovMX.
+- Verified: all pages, 404, redirects (http→https, qelite.in→www, ?cert kept), SEO files, `/api/health` = connected + `proxy: trusted`, per-visitor rate limits.
+- `PROXY_SECRET` had to be set with `npx wrangler secret put` (dashboard blocked variables on this Worker). `API_ORIGIN` lives in `client/wrangler.jsonc`.
+- Left: Cloudflare deploy hook → Render `DEPLOY_HOOK_URL`; manual tests (admin sign-in, contact form email, test certificate); then shut down my old Render, Vercel, Atlas and Cloudinary key.
+
 ## 26 November 2026
 - **Domain `qelite.in` is bought.** Connect it in Cloudflare Pages (see the handover list above) and submit the sitemap in Google Search Console and Bing Webmaster Tools.
 - **Office address removed everywhere** at the client's request (site settings, footer, contact page, certificates, portfolio, structured data). QELITE is presented by name only, serving organisations across India.

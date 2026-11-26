@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import express from 'express';
 import helmet from 'helmet';
 import cookieParser from 'cookie-parser';
@@ -11,8 +12,21 @@ import { errorHandler } from './http.js';
 
 export function createApp() {
   const app = express();
-  // Requests arrive through Vercel's /api forwarding and Render's load balancer: trust those two hops
+  // Requests arrive through the website's /api forwarding (Cloudflare Pages) and Render's
+  // load balancer: trust those two hops
   app.set('trust proxy', 2);
+  // Cloudflare's forwarding sends the visitor's IP with a shared secret. Without this, every
+  // visitor would appear as Cloudflare and share one rate limit (40 look-ups per 10 minutes).
+  const proxyKey = config.proxySecret ? crypto.createHash('sha256').update(config.proxySecret).digest() : null;
+  app.use((req, res, next) => {
+    const sent = req.get('X-QE-Proxy-Key');
+    const ip = (req.get('X-QE-Client-IP') || '').trim();
+    if (proxyKey && sent && ip && /^[0-9A-Fa-f:.]{2,45}$/.test(ip)
+      && crypto.timingSafeEqual(proxyKey, crypto.createHash('sha256').update(sent).digest())) {
+      Object.defineProperty(req, 'ip', { value: ip, configurable: true, enumerable: true });
+    }
+    next();
+  });
   app.disable('x-powered-by');
   app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'same-site' } }));
   app.use(cookieParser());

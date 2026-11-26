@@ -1,12 +1,31 @@
 # QELITE — Progress
 
-_Last updated: 7 November 2026_
+_Last updated: 26 November 2026_
 
 **Project:** QELITE (www.qelite.in, contact@qelite.in), a certification-body website with an online certificate register, modelled on mqacertification.com.
 **Client:** Mishra and Associates (same owner). **Agency:** Code Hyphen.
 **Repo:** github.com/chanchaltut/QELITE (branch `main`).
 
 ---
+
+## Handover to the client's accounts (started 26 Nov 2026)
+Everything moves to accounts under the client's new email. **Vercel is replaced by Cloudflare Pages**; the code is ready for it (`client/functions/`, `client/public/_headers`, `404.html`; `vercel.json` removed). Full steps: `docs/SETUP_GUIDE.md`. The older Vercel steps further down are superseded.
+- [ ] Commit, add the client repo as a remote and push: `git remote add client git@github.com:qelite/qelite.git` → `git push client main`. Keep it **private**.
+- [ ] MongoDB Atlas (client account): new M0 cluster in Singapore, user `qelite-api`, network `0.0.0.0/0`. Copy the data across with `SOURCE_URI=<my URI> TARGET_URI=<client URI> npm run copy-db --prefix server -- --dry-run`, then without `--dry-run` (`server/scripts/copy-database.mjs`). It also lists images still on my Cloudinary.
+- [ ] Cloudinary (client account): new `CLOUDINARY_URL`. Any images already uploaded to my Cloudinary must be re-uploaded (or migrated) before I close mine, or they break.
+- [ ] Render (client account): New → Blueprint from the client repo. Set `MONGODB_URI`, `CLOUDINARY_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`; copy the generated `PROXY_SECRET`. Note the service URL.
+- [ ] Cloudflare (client account): add `qelite.in` (nameservers at the registrar, keep MX records), Pages project from the repo (root `client`, build `npm run build`, output `dist`), variables `API_ORIGIN`, `PROXY_SECRET`, `NODE_VERSION=22`; custom domains `www.qelite.in` + `qelite.in`, redirect apex → www.
+- [ ] Deploy hook from Cloudflare → `DEPLOY_HOOK_URL` on Render.
+- [ ] Test: `/api/health` through the site (`https://www.qelite.in/api/health`), admin sign-in, publish → live, test certificate, contact form.
+- [ ] Then shut down mine: old Render service, old Vercel project, old Atlas cluster, `qelite-api` key on my Cloudinary. Search Console / Bing verified on the client's Google account.
+
+## 26 November 2026
+- **Domain `qelite.in` is bought.** Connect it in Cloudflare Pages (see the handover list above) and submit the sitemap in Google Search Console and Bing Webmaster Tools.
+- **Office address removed everywhere** at the client's request (site settings, footer, contact page, certificates, portfolio, structured data). QELITE is presented by name only, serving organisations across India.
+- **SEO / AEO / GEO for qelite.in:** brand-only `Organization` schema (alternate names, keywords, catalogue of all 13 programmes), "in India" titles, hreflang, new "About QELITE" FAQs (About + FAQs pages and FAQPage data), `llms.txt` + `llms-full.txt`. `robots.txt` now lets AI *search* assistants in, keeps AI *training* bots out, and closes `/admin`, `/api` and `?cert=` look-ups to everyone (agreed with the client).
+- **New share banner** `client/public/og-image.jpg` (rebuild: `npm run og-image` in `client/`).
+- **Admin → certificate → Download Word / Download PDF.** The Word file is editable, for sending to the client for corrections.
+- Live site check after deploy: if Admin → Site settings → *Short description* or *Default share image* were edited before, they override the new defaults; update them there.
 
 ## Where I left off
 
@@ -21,7 +40,7 @@ The website and API code are **finished and tested locally**. The real logo, fav
 | API on Render | **Not deployed yet.** Waiting for the client's Render account. |
 | Database (MongoDB Atlas) | Set up on 5 November. Must be on the client's account: recreate it there if it was created under my email. The connection gets its first real test at the Render health check. |
 | Cloudinary | **Waiting for the client's account.** |
-| Domain qelite.in | **Not purchased yet.** The whole codebase, the certificate template and the portfolio PDF's QR codes now use `www.qelite.in`, so they don't work until it's bought and connected. |
+| Domain qelite.in | **Bought (26 Nov).** Connect it in Vercel. The whole codebase, the certificate template and the portfolio PDF's QR codes now use `www.qelite.in`, so they work once the domain is connected. |
 | Real certificates (10–15) | Not entered. Enter them **only in the live admin panel after go-live**, never locally. |
 
 ---
@@ -89,15 +108,15 @@ Full details: **`docs/SETUP_GUIDE.md`**.
 - [ ] Client confirms QELITE offers all 13 standards in the PDF.
 - [ ] `www.qelite.in` is live. Until then the QR codes in the PDF don't work.
 - [ ] Scan a QR code with a phone. This hasn't been tested yet.
-- [ ] Add the signatory name and signature, office address and accreditation details once the client sends them, then rebuild with `npm run portfolio` inside `client/`.
+- [ ] Add the signatory name and signature and accreditation details once the client sends them, then rebuild with `npm run portfolio` inside `client/`.
 - Keep the certificates marked SPECIMEN, and add no accreditation or ISO marks without real, licensed details.
 
 ---
 
 ## Still needed from the client
 Full list in **`docs/CLIENT_INPUTS.md`**. The account and domain items are under "Waiting on the client" above. The main ones:
-- Phone, WhatsApp, office address and hours
-- Certificate signatory name, signature image, seals, accreditation code, issuer address
+- Phone, WhatsApp and hours (no office address: client's decision, 26 Nov)
+- Certificate signatory name, signature image, seals, accreditation code
 - **Accreditation details** (body, number, scope, verification link). The site makes no accreditation claim until real details are supplied.
 - Review of the policy texts (Accreditation page) and the "Why QELITE" points, which are commitments QELITE must keep
 - Which of the 13 standards QELITE actually certifies, and confirmation of the certificate numbering scheme
@@ -108,7 +127,7 @@ Full list in **`docs/CLIENT_INPUTS.md`**. The account and domain items are under
 
 - **Public site:** Home · Verify (`/verify?cert=…`) · Certifications (13 standards, one page each) · Accreditation & policies · About · Contact & quotes · FAQs · Privacy · Terms. All prerendered for SEO.
 - **Certificate verification:** exact-number lookup (spaces, slashes and case are ignored). Statuses: Valid / Suspended / Withdrawn / Expired (expired is automatic). Shows the uploaded PDF, or a digital QELITE certificate if there is no PDF. There is also a report form for suspicious certificates.
-- **Certificate design:** an A4 QELITE certificate with a QR code, Q watermark, microprinted border and QELITE seal, following the layout of `ReferencePDFDesigns/`. Long text shrinks to fit the page. Admin → certificate → **Print / save as PDF**.
+- **Certificate design:** an A4 QELITE certificate with a QR code, Q watermark, microprinted border and QELITE seal, following the layout of `ReferencePDFDesigns/`. Long text shrinks to fit the page. Admin → certificate → **Download Word** (editable) / **Download PDF** / **Print**.
 - **Certification portfolio PDF:** `docs/QELITE-Certification-Portfolio.pdf` (cover, index, 13 specimen certificates, closing page). Rebuild it with `npm run portfolio` in `client/` after changing standards, the certificate design or the issuer details.
 - **Brand files (`client/public`):** `qeliteLogo.svg` and `qeliteMark.svg` are white for dark backgrounds; the `Navy` versions are for light backgrounds. They are vector traces of the supplied `qeliteLogo.webp` and `qeliteFavicon.webp`.
 - **Admin panel:**
@@ -118,7 +137,7 @@ Full list in **`docs/CLIENT_INPUTS.md`**. The account and domain items are under
   - Certificates live only in MongoDB and never go into the website build. Lookups are rate-limited (40 per 10 minutes per IP), and there's no listing or search by company.
   - PDFs are stored privately and only served while a certificate is valid.
   - Only the owner can delete; editors withdraw instead.
-  - `robots.txt` blocks AI crawlers.
+  - `robots.txt` blocks AI-training crawlers and closes certificate look-ups to all crawlers; AI search assistants may read public pages only.
 - **Theme:** navy `#0B1A2E` + white, mint accent `#9DE5C8`, emerald `#0E8064`. All colours are in `client/src/index.css` (`:root`).
 
 ## Key files
@@ -135,7 +154,7 @@ Full list in **`docs/CLIENT_INPUTS.md`**. The account and domain items are under
 | Admin certificate screens | `client/src/admin/pages/Certificates.jsx`, `CertificateForm.jsx`, `CertificatePrint.jsx` |
 | Build-time content fetch (`builtin` option) | `client/scripts/fetch-snapshot.mjs` |
 | Render config | `render.yaml` |
-| Vercel config (`/api` rewrite) | `client/vercel.json` |
+| Cloudflare Pages `/api` forwarding and admin routing | `client/functions/api/[[path]].js`, `client/functions/admin/[[path]].js`, `client/public/_headers` |
 | Design and architecture background | `docs/REFERENCE_NOTES.md` |
 
 ## Running locally

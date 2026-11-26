@@ -1,5 +1,5 @@
 // Admin API client. Requests go to /api on the same domain (forwarded to the
-// API server by vercel.json), so the session cookie is first-party.
+// API server by functions/api/[[path]].js on Cloudflare Pages), so the session cookie is first-party.
 
 const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
 

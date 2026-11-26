@@ -55,7 +55,7 @@ function Login({ onSignedIn }) {
 }
 
 // ─── Publish ─────────────────────────────────────────────────
-// After publishing, the site rebuilds on Vercel; we poll the live site's
+// After publishing, the site rebuilds on Cloudflare Pages; we poll the live site's
 // content-version.json until it reports the new version.
 function usePublishWatcher() {
   const [watch, setWatch] = useState(null); // { id, startedAt, deploy, state: 'building' | 'live' | 'slow' }

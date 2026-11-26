@@ -60,7 +60,7 @@ export default function Dashboard() {
         <Notice tone="warning" className="mb-6">
           <p className="font-semibold">Setup to finish:</p>
           <ul className="mt-1 list-disc pl-5">
-            {!on.deploy && <li>Automatic website rebuild after publishing (VERCEL_DEPLOY_HOOK_URL). Certificates are not affected — they are live as soon as they are saved.</li>}
+            {!on.deploy && <li>Automatic website rebuild after publishing (DEPLOY_HOOK_URL on Render). Certificates are not affected — they are live as soon as they are saved.</li>}
             {!on.email && <li>Email alerts for new quote requests (RESEND_API_KEY). Submissions are still saved in the Inbox.</li>}
             {!on.uploads && <li>Image uploads for the website (CLOUDINARY_URL). Certificate PDFs do not need it.</li>}
           </ul>

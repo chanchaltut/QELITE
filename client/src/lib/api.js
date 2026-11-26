@@ -1,5 +1,5 @@
 // Calls from the public website to the API: form submissions and certificate
-// lookups. On Vercel, /api/* is forwarded to the API server (see vercel.json), so
+// lookups. /api/* is forwarded to the API server (functions/api/[[path]].js), so
 // no URL needs configuring. VITE_API_URL is only needed if the API is called
 // directly on another domain.
 

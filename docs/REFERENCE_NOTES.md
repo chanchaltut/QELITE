@@ -5,10 +5,10 @@ QELITE started from the Mishra and Associates codebase (same agency, Code Hyphen
 ## 1. Kept from Mishra and Associates
 
 ### Architecture (unchanged)
-- **client/**: React 18 + Vite + Tailwind + React Router + react-helmet-async, on Vercel. Every public route is prerendered to static HTML at build time (`scripts/prerender.mjs`) and hydrated in the browser.
+- **client/**: React 18 + Vite + Tailwind + React Router + react-helmet-async, on Cloudflare Pages (`client/functions` forwards `/api` to Render). Every public route is prerendered to static HTML at build time (`scripts/prerender.mjs`) and hydrated in the browser.
 - **server/**: Node + Express + MongoDB (Mongoose), on Render. Handles auth (JWT in an httpOnly cookie, lockout after 5 failed attempts, CSRF header), content drafts and publishing, the form inbox, the media library (Cloudinary), users and the audit log.
 - **shared/schema.js**: one content model. It drives the admin forms, the API validation and the build-time validation. Add a field there and the admin form appears automatically.
-- **Publish flow**: an editor saves drafts and presses **Publish**. The API stores a versioned snapshot and calls the Vercel deploy hook. The build fetches and validates the snapshot, then bundles it into the site. If anything fails, the previous deployment stays live. Every publish can be rolled back.
+- **Publish flow**: an editor saves drafts and presses **Publish**. The API stores a versioned snapshot and calls the Cloudflare Pages deploy hook. The build fetches and validates the snapshot, then bundles it into the site. If anything fails, the previous deployment stays live. Every publish can be rolled back.
 - **Fallbacks**: every value is merged field by field over the defaults in `client/src/data/` (`lib/content.js → conform()`). Every page section sits in an error boundary (`SafeSection`). `[Bracketed]` text is a placeholder: it is hidden on the live site and highlighted in Review mode.
 
 ### Design language (kept as the agency's "feel")
@@ -25,7 +25,7 @@ QELITE started from the Mishra and Associates codebase (same agency, Code Hyphen
 - **New content model** (`shared/schema.js`): settings, menus, home, standards, accreditation, certificate template, about, FAQs, pages & SEO, legal and form settings.
 - **New: certificate register.** This is a runtime database feature and is never part of the build snapshot (see section 3).
 - **Removed:** tenders, trademark search, compliance calendar, notifications, news, blog, countries and the newsletter, along with their API form types.
-- **AI crawlers:** the client is wary of AI, so `robots.txt` blocks AI-training crawlers and no `llms.txt` is generated. Ordinary search engines are allowed. The project has no AI services or SDKs.
+- **AI crawlers (updated 26 Nov 2026):** search engines and AI *search/answer* assistants (ChatGPT search, Perplexity, Claude search) may read the public pages, and `llms.txt` / `llms-full.txt` publish public company information only. AI *training* crawlers stay blocked, and `/admin`, `/api` and certificate look-ups (`?cert=`) are closed to every crawler. Certificate records never appear in the build. The project has no AI services or SDKs.
 
 ## 2. MQA Certification (mqacertification.com): what the client means by "similar"
 
@@ -51,7 +51,7 @@ All three are A4 portrait, made in Word, and use the same layout:
    - Second surveillance on or before (+2 years − 1 day)
    - Re-certification due (+3 years − 1 day)
 9. "This certificate is property of … and remains valid subject to satisfactory surveillance audits."
-10. Signature, "Authorized Signatory", the issuer's name and address. Accreditation seals at the bottom right, with the accreditation code.
+10. Signature, "Authorized Signatory", the issuer's name (QELITE prints its website and email, not an office address). Accreditation seals at the bottom right, with the accreditation code.
 11. "To check validity of the certificate please visit …", then the accreditation disclaimer.
 
 QELITE renders this same structure in its own branding (`client/src/components/certificate/CertificateDocument.jsx`). MQA's logo, name, address and accreditation marks are not reused. Accreditation details are placeholders until the client provides real ones.

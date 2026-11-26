@@ -11,7 +11,8 @@
   "scripts": {
     "start": "node src/index.js",
     "build": "echo \"No build step for the API\"",
-    "dev": "node --watch --env-file-if-exists=.env src/index.js"
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "copy-db": "node scripts/copy-database.mjs"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -1,5 +1,5 @@
 // Outbound integrations: email (Resend), uploads (Cloudinary) and site rebuilds
-// (Vercel deploy hook). Each one is optional — when it isn't configured the
+// (Cloudflare Pages deploy hook). Each one is optional — when it isn't configured the
 // feature reports that clearly instead of failing.
 import crypto from 'node:crypto';
 import { config } from './config.js';
@@ -81,9 +81,9 @@ export function isOwnUpload(url) {
 // ─── Site rebuild ────────────────────────────────────────────
 export async function triggerDeploy() {
   if (!config.deployHookUrl) {
-    return { status: 'skipped', message: 'VERCEL_DEPLOY_HOOK_URL is not set — the site will update on its next deploy.' };
+    return { status: 'skipped', message: 'DEPLOY_HOOK_URL is not set — the site will update on its next deploy.' };
   }
-  // Retries cover brief network or Vercel hiccups so one blip never leaves the site stale
+  // Retries cover brief network or host hiccups so one blip never leaves the site stale
   let lastError;
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
@@ -92,7 +92,7 @@ export async function triggerDeploy() {
         scheduleIndexNow();
         return { status: 'triggered', message: 'Rebuild started.' };
       }
-      lastError = new Error(`Vercel responded ${res.status}`);
+      lastError = new Error(`Deploy hook responded ${res.status}`);
       // 4xx means the hook URL itself is wrong or was deleted — retrying won't help
       if (res.status >= 400 && res.status < 500 && res.status !== 429) break;
     } catch (err) {

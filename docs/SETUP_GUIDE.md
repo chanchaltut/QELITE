@@ -2,7 +2,7 @@
 
 The code is complete. These steps create the accounts and connect them. Do them in this order. Each step says exactly what to copy where.
 
-You need: the GitHub repo (pushed), access to the Vercel project, and an email address for the admin login.
+You need: the GitHub repo (pushed), a Cloudflare account, the `qelite.in` domain, and an email address for the admin login.
 
 ---
 
@@ -20,6 +20,16 @@ You need: the GitHub repo (pushed), access to the Vercel project, and an email a
    mongodb+srv://qelite-api:PASSWORD@cluster0.abcde.mongodb.net/qelite?retryWrites=true&w=majority
    ```
    This is your **MONGODB_URI**.
+
+### Moving from an existing database
+To move everything (content, users, certificates with their PDFs, inbox) from an old cluster, run from the repo root, with both addresses including `/qelite`:
+
+```bash
+npm install --prefix server
+SOURCE_URI="<old connection string>" TARGET_URI="<new connection string>" npm run copy-db --prefix server -- --dry-run
+SOURCE_URI="<old connection string>" TARGET_URI="<new connection string>" npm run copy-db --prefix server
+```
+Do it before the new API starts, or add `--replace` (the new API fills an empty database with default content on its first start). The script also lists images that still sit on an old Cloudinary account.
 
 ## 2. Cloudinary — website image uploads (free, optional)
 
@@ -50,24 +60,40 @@ Only needed for uploading images for the website (logo, signature, seals, photos
    | `NODE_ENV` | `production` |
    | `NODE_VERSION` | `22` |
    | `SITE_URL` | `https://www.qelite.in` |
+   | `PROXY_SECRET` | press *Generate* (the Blueprint does this for you). You'll copy it into Cloudflare in step 4. |
 4. Deploy. The first deploy takes 2–4 minutes.
 5. Open **`https://qelite-api.onrender.com/api/health`**. It should show `{"ok":true,"db":"connected"}`.
-   - If the service URL is different (shown at the top of the service page), use that URL everywhere below. Also put it in **`client/vercel.json`** (first line under `rewrites`) and commit.
+   - If the service URL is different (shown at the top of the service page), use that URL everywhere below. No code change is needed: the address only goes into `API_ORIGIN` in step 4.
    - If health shows an error, open the service's **Logs**. They say exactly which setting is wrong.
 
 On its first start, the API copies all current website content into the database and creates your admin account.
 
-## 4. Vercel — connect the website
+## 4. Cloudflare Pages — the website
 
-In the Vercel project:
-
-1. **Settings → Build and Deployment → Root Directory** → `client` (Framework: Vite). Save.
-2. **Settings → Environment Variables** → add **`CONTENT_API_URL`** = `https://qelite-api.onrender.com` (Production + Preview).
-   - **Deploying the website before the API?** Set `CONTENT_API_URL` = `builtin` for now. The site then builds with its built-in content, and the build doesn't fail because the API is missing. Change it to the Render URL once step 3 is done; until then the Verify page, forms and admin panel won't work.
-3. **Settings → Git → Deploy Hooks** → name `admin-publish`, branch `main` → **Create** → copy the URL.
-4. Back in **Render → your service → Environment** → add **`VERCEL_DEPLOY_HOOK_URL`** = that URL → *Save changes* (Render restarts the API).
-5. **Vercel → Deployments** → on the latest deployment, click **⋯ → Redeploy**. Or push any commit.
-6. **Settings → Domains** → keep `www.qelite.in` as the primary domain, with `qelite.in` redirecting to it. If the website address ever changes, update it in the same three places: Vercel domains, admin → *Site settings → Website address*, and `SITE_URL` on Render.
+1. Sign in at **dash.cloudflare.com** → **Workers & Pages → Create → Pages → Connect to Git** → pick the repository.
+2. Build settings:
+   | Setting | Value |
+   |---|---|
+   | Production branch | `main` |
+   | Framework preset | None |
+   | Root directory | `client` |
+   | Build command | `npm run build` |
+   | Build output directory | `dist` |
+3. **Variables and Secrets** (Production, and Preview if you use previews):
+   | Name | Value |
+   |---|---|
+   | `API_ORIGIN` | the Render address from step 3, e.g. `https://qelite-api.onrender.com` |
+   | `PROXY_SECRET` | copy `PROXY_SECRET` from Render → Environment (type: Secret) |
+   | `NODE_VERSION` | `22` |
+   - **Deploying the website before the API?** Also add `CONTENT_API_URL` = `builtin`. The site then builds with its built-in content. Delete it once step 3 is done; until then the Verify page, forms and admin panel won't work.
+   - `client/functions/api/[[path]].js` forwards `/api/*` to `API_ORIGIN`, and `client/functions/admin/[[path]].js` serves the admin panel. They deploy automatically with the site.
+4. **Save and Deploy.** The first build takes 2–3 minutes.
+5. **Settings → Builds → Deploy hooks → Add** → name `admin-publish`, branch `main` → copy the URL.
+6. **Render → your service → Environment** → add **`DEPLOY_HOOK_URL`** = that URL → *Save changes* (Render restarts the API).
+7. **Custom domains** → add `www.qelite.in`, then `qelite.in`.
+   - Easiest: add `qelite.in` to the same Cloudflare account (**Add a domain**, Free plan) and change the nameservers at the registrar to the two Cloudflare gives you. Before switching, check that Cloudflare imported the **MX/TXT records** for the `contact@qelite.in` mailbox, or email stops.
+   - Then **Rules → Redirect Rules** → redirect `qelite.in/*` to `https://www.qelite.in/${1}` (301), so there is one address for search engines.
+   - If the address ever changes, update it in three places: Cloudflare custom domains, admin → *Site settings → Website address*, and `SITE_URL` on Render.
 
 ## 5. Test it (2 minutes)
 
@@ -111,9 +137,10 @@ Without a verified domain, Resend only delivers to the email you signed up with.
 
 | Symptom | Fix |
 |---|---|
-| Admin shows "Can't reach the server" | Open `…onrender.com/api/health`. If it's asleep, wait a minute. Check `client/vercel.json` has the right Render URL, then redeploy Vercel. |
-| Publish says "rebuild isn't set up" | `VERCEL_DEPLOY_HOOK_URL` is missing on Render (step 4.2–4.3). |
-| A Vercel build failed after publishing | The live site is unaffected — Vercel keeps the previous version. The build log shows the reason (usually the API was down). In the admin panel → *Publish history → Rebuild website*. |
+| Admin shows "Can't reach the server" | Open `…onrender.com/api/health`. If it's asleep, wait a minute. Check `API_ORIGIN` in Cloudflare Pages has the right Render URL, then retry the latest deployment. |
+| Certificate look-ups say "too many requests" for everyone | `PROXY_SECRET` differs between Render and Cloudflare Pages (or is missing in one). Make them identical and redeploy both. |
+| Publish says "rebuild isn't set up" | `DEPLOY_HOOK_URL` is missing on Render (step 4.5–4.6). |
+| A Cloudflare build failed after publishing | The live site is unaffected — Cloudflare keeps the previous version. The build log shows the reason (usually the API was down). In the admin panel → *Publish history → Rebuild website*. |
 | Owner forgot their password | Render → Environment → add `RESET_ADMIN_PASSWORD` = a new password (10+ characters), with `ADMIN_EMAIL` set to their email. Save, sign in, then **delete** `RESET_ADMIN_PASSWORD`. |
 | Bad content was published | Admin → *Publish history* → **Restore** an earlier version. |
 | Uploads fail | Check `CLOUDINARY_URL` on Render (format `cloudinary://key:secret@cloud`). You can always paste an image link instead. |
@@ -122,7 +149,7 @@ Without a verified domain, Resend only delivers to the email you signed up with.
 
 | Service | Plan | Cost |
 |---|---|---|
-| Vercel | Hobby | Free |
+| Cloudflare Pages | Free | Free (500 builds/month; 100,000 `/api` requests/day) |
 | Render | Free (or Starter for always-on) | Free / $7 per month |
 | MongoDB Atlas | M0 | Free (512 MB, enough for well over a hundred certificate PDFs). Upgrade to a paid tier for automatic backups once the register holds real certificates. |
 | Cloudinary | Free | Free (25 credits/month) |

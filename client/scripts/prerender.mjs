@@ -3,10 +3,11 @@
 // title, description and structured data. The browser then takes over as usual.
 //
 //   dist/index.html            home page
-//   dist/<path>.html           every other page in routes.mjs (served at /<path> by
-//                              "cleanUrls" in vercel.json)
-//   dist/200.html              plain app shell for everything else (admin, unknown URLs);
-//                              vercel.json rewrites to "/200" (cleanUrls serves it without .html)
+//   dist/<path>.html           every other page in routes.mjs (Cloudflare Pages serves
+//                              it at /<path>, without .html)
+//   dist/200.html              plain app shell for the admin panel (functions/admin)
+//   dist/404.html              the same shell, which Cloudflare Pages serves with a real
+//                              404 status for any unknown URL; the app shows "not found"
 import fs from 'node:fs';
 import { PAGES, EXTRA_PAGES } from './routes.mjs';
 
@@ -26,6 +27,7 @@ if (!template.includes('<!--seo:start-->') || !template.includes('<div id="root"
 
 // Shell for routes that aren't prerendered — written before index.html is replaced
 fs.writeFileSync(new URL('200.html', dist), template);
+fs.writeFileSync(new URL('404.html', dist), template);
 
 const headFrom = (helmet) =>
   ['title', 'meta', 'link', 'script'].map((k) => helmet?.[k]?.toString() || '').filter(Boolean).join('\n  ');

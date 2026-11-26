@@ -39,16 +39,25 @@ export const config = {
     resendKey: env.RESEND_API_KEY || '',
     from: env.EMAIL_FROM || 'QELITE Website <onboarding@resend.dev>',
   },
-  deployHookUrl: env.VERCEL_DEPLOY_HOOK_URL || '',
+  // Cloudflare Pages deploy hook (Settings → Builds → Deploy hooks). VERCEL_DEPLOY_HOOK_URL
+  // is still read so an older setup keeps working.
+  deployHookUrl: env.DEPLOY_HOOK_URL || env.VERCEL_DEPLOY_HOOK_URL || '',
+  // Shared with the Cloudflare Pages /api forwarding: proves that the visitor IP it sends
+  // is genuine, so rate limits apply per visitor.
+  proxySecret: env.PROXY_SECRET || '',
   // IndexNow key; the website serves it at /<key>.txt (client/public). Set INDEXNOW_KEY=off to disable.
   indexNowKey: env.INDEXNOW_KEY ?? '3ffb6c319ed601316a4e8458050ed836',
 };
 
-if (config.deployHookUrl && !/^https:\/\/api\.vercel\.com\/v1\/integrations\/deploy\//.test(config.deployHookUrl)) {
-  console.warn('[config] VERCEL_DEPLOY_HOOK_URL does not look like a Vercel deploy hook (https://api.vercel.com/v1/integrations/deploy/...).');
+const HOOK_RE = /^https:\/\/(api\.cloudflare\.com\/client\/v4\/pages\/webhooks\/deploy_hooks\/|api\.vercel\.com\/v1\/integrations\/deploy\/)/;
+if (config.deployHookUrl && !HOOK_RE.test(config.deployHookUrl)) {
+  console.warn('[config] DEPLOY_HOOK_URL does not look like a Cloudflare Pages deploy hook (https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/...).');
 }
 if (config.production && !config.deployHookUrl) {
-  console.warn('[config] VERCEL_DEPLOY_HOOK_URL is not set — publishing from the admin panel will NOT update the website.');
+  console.warn('[config] DEPLOY_HOOK_URL is not set — publishing from the admin panel will NOT update the website.');
+}
+if (config.production && !config.proxySecret) {
+  console.warn('[config] PROXY_SECRET is not set — behind Cloudflare, every visitor shares one rate limit.');
 }
 
 if (env.CLOUDINARY_URL && !config.cloudinary) {

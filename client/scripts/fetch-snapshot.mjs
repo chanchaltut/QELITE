@@ -2,23 +2,28 @@
 // Runs before every build (see "prebuild" in package.json).
 //
 //   CONTENT_API_URL not set  → the site uses the built-in defaults in src/data
-//                              (on Vercel the production API below is used instead)
-//   CONTENT_API_URL=builtin  → built-in defaults, even on Vercel. Use this for the
-//                              first deploys, before the API exists on Render.
+//                              (on Cloudflare Pages, API_ORIGIN — the same setting the
+//                              /api forwarding uses — is used instead)
+//   CONTENT_API_URL=builtin  → built-in defaults, even on Cloudflare Pages. Use this for
+//                              the first deploys, before the API exists on Render.
 //   API returns a snapshot   → validated, then written to src/generated/snapshot.js
-//   API unreachable/invalid  → the build FAILS on purpose, so Vercel keeps the
+//   API unreachable/invalid  → the build FAILS on purpose, so Cloudflare keeps the
 //                              previous version live instead of shipping stale content
 //
 // --soft (used by `npm run dev`) never fails; it falls back to the defaults.
 import fs from 'node:fs';
 import { validateSnapshot } from '../../shared/schema.js';
 
-// On Vercel the production API is the default, so a missing CONTENT_API_URL can
+// On the host the production API is the default, so a missing CONTENT_API_URL can
 // never quietly replace the published content with the built-in defaults.
-const PRODUCTION_API = 'https://qelite.onrender.com';
+const ON_HOST = Boolean(process.env.CF_PAGES);
+const PRODUCTION_API = (process.env.API_ORIGIN || '').trim();
 const SETTING = (process.env.CONTENT_API_URL || '').trim();
 const BUILTIN = /^(builtin|built-in|off|none)$/i.test(SETTING);
-const API = BUILTIN ? '' : (SETTING || (process.env.VERCEL ? PRODUCTION_API : '')).replace(/\/$/, '');
+if (ON_HOST && !BUILTIN && !SETTING && !PRODUCTION_API) {
+  throw new Error('[content] Set API_ORIGIN (the Render address) in Cloudflare Pages → Settings → Variables and Secrets, or CONTENT_API_URL=builtin until the API exists.');
+}
+const API = BUILTIN ? '' : (SETTING || (ON_HOST ? PRODUCTION_API : '')).replace(/\/$/, '');
 const soft = process.argv.includes('--soft');
 const OUT = new URL('../src/generated/snapshot.js', import.meta.url);
 const VERSION = new URL('../public/content-version.json', import.meta.url);
@@ -89,8 +94,8 @@ async function main() {
     console.error(`[content] ${err.message}. Build stopped so the current live site stays as it is.`);
     console.error(
       `[content] Check that the API is deployed and ${API}/api/health shows {"ok":true}. ` +
-        'If the Render service has a different address, set CONTENT_API_URL to it in Vercel. ' +
-        'Until the API exists, set CONTENT_API_URL=builtin in Vercel to build with the built-in content.'
+        'If the Render service has a different address, update API_ORIGIN in Cloudflare Pages → Settings → Variables and Secrets. ' +
+        'Until the API exists, set CONTENT_API_URL=builtin there to build with the built-in content.'
     );
     process.exit(1);
   }

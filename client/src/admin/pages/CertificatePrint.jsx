@@ -7,6 +7,7 @@ import { Loading, Notice } from '../ui';
 import { STATUS_INFO, effectiveStatus } from '../../../../shared/certificates.js';
 import { CertificateDocument, CertificateFrame, useCertificateFonts } from '../../components/certificate/CertificateDocument';
 import { useCertificateTemplate } from '../useCertificateTemplate';
+import CertificateDownloads from '../CertificateDownloads';
 
 export default function CertificatePrint() {
   const { id } = useParams();
@@ -38,10 +39,11 @@ export default function CertificatePrint() {
           <label className="flex items-center gap-2 text-sm text-ink-900">
             <input type="checkbox" checked={specimen} onChange={(e) => setSpecimen(e.target.checked)} /> Mark as specimen
           </label>
-          <button onClick={() => window.print()} className="btn-dark btn-sm"><i className="ri-printer-line" /> Print / save as PDF</button>
+          <button onClick={() => window.print()} className="btn-outline btn-sm"><i className="ri-printer-line" /> Print</button>
+          <CertificateDownloads cert={cert} template={template} siteUrl={siteUrl} watermark={watermark} />
         </div>
         <p className="mx-auto max-w-5xl px-4 pb-3 text-xs text-muted">
-          In the print dialog choose <strong>Save as PDF</strong>, paper size <strong>A4</strong>, margins <strong>None</strong>, and turn on <strong>Background graphics</strong>.
+          <strong>Download Word</strong> gives an editable copy to send to the client for changes; <strong>Download PDF</strong> gives the finished A4 certificate. To print on paper, choose A4, margins <strong>None</strong> and turn on <strong>Background graphics</strong>.
           {status !== 'valid' && <> This certificate is <strong>{STATUS_INFO[status]?.label.toLowerCase()}</strong>, so it prints with a watermark.</>}
         </p>
       </div>

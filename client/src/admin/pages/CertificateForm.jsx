@@ -9,6 +9,7 @@ import { CERT_FIELDS, STATUS_INFO, cycleDate, effectiveStatus, lookupKey } from 
 import { CertificateDocument, CertificateFrame, useCertificateFonts } from '../../components/certificate/CertificateDocument';
 import { useCertificateTemplate } from '../useCertificateTemplate';
 import { StatusBadge } from './Certificates';
+import CertificateDownloads from '../CertificateDownloads';
 
 const BLANK = {
   number: '', title: '', organisation: '', address: '', standard: '', standardTitle: '', scope: '',
@@ -119,7 +120,7 @@ export default function CertificateForm() {
         : await api(`/admin/certificates/${id}`, { method: 'PUT', body: { ...form, rev: saved.rev } });
       setSaved(r.item);
       setForm(Object.fromEntries(Object.keys(BLANK).map((k) => [k, r.item[k] || ''])));
-      setState({ loading: false, saving: false, error: '', message: isNew ? 'Certificate added to the register. You can now upload its PDF.' : 'Saved. The change is live on the Verify page immediately.' });
+      setState({ loading: false, saving: false, error: '', message: isNew ? 'Certificate added to the register. Download it as Word or PDF from the buttons at the top, or upload a signed PDF.' : 'Saved. The change is live on the Verify page immediately.' });
       setDirty(false);
       if (isNew) navigate(`/admin/certificates/${r.item.id}`, { replace: true });
     } catch (err) {
@@ -168,6 +169,7 @@ export default function CertificateForm() {
   if (!isNew && !saved) return <Notice tone="error">{state.error || 'Certificate not found.'} <Link to="/admin/certificates" className="ml-2 font-semibold underline">Back to the register</Link></Notice>;
 
   const shownStatus = saved ? effectiveStatus({ ...saved, ...form }) : 'valid';
+  const savedStatus = saved ? effectiveStatus(saved) : 'valid';
   const preview = { ...form, number: form.number || 'QMS/00X00000', organisation: form.organisation || 'Organisation name', standard: form.standard || 'ISO 0000:0000', scope: form.scope || 'Scope of activities' };
   const keyPreview = lookupKey(form.number);
 
@@ -178,7 +180,15 @@ export default function CertificateForm() {
         {!isNew && (
           <>
             <a href={`/verify?cert=${encodeURIComponent(saved.number)}`} target="_blank" rel="noopener noreferrer" className="btn-outline btn-sm"><i className="ri-external-link-line" /> View on website</a>
-            <Link to={`/admin/certificates/${saved.id}/print`} className="btn-dark btn-sm"><i className="ri-printer-line" /> Print / save as PDF</Link>
+            <Link to={`/admin/certificates/${saved.id}/print`} className="btn-outline btn-sm"><i className="ri-printer-line" /> Print</Link>
+            <CertificateDownloads
+              cert={saved}
+              template={template}
+              siteUrl={siteUrl}
+              watermark={savedStatus !== 'valid' ? STATUS_INFO[savedStatus]?.label : ''}
+              disabled={dirty}
+              disabledHint="Save your changes first: downloads use the saved certificate."
+            />
           </>
         )}
       </PageTitle>

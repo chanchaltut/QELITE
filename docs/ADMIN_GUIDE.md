@@ -12,7 +12,12 @@ Sign in at **https://www.qelite.in/admin**, or use **Team login** at the bottom 
 5. Press **Add to register**. It can now be found on the website's Verify page.
 6. **Upload the PDF** of the signed certificate (right-hand panel). Without one, visitors see the QELITE digital certificate instead.
 
-**Print a QELITE certificate:** open the certificate → **Print / save as PDF**. In the print dialog, choose *Save as PDF*, paper *A4*, margins *None*, and tick *Background graphics*.
+**Download a QELITE certificate:** open the certificate and use the buttons at the top:
+- **Download Word** — an editable `.docx` copy. Send this to the client when they want to suggest corrections: all the wording is ordinary Word text, and the background, logo, seal and QR code stay in place.
+- **Download PDF** — the finished A4 certificate, with a clickable QR code.
+- **Print** — to print on paper (A4, margins *None*, tick *Background graphics*).
+
+Save any changes first; downloads always use the saved certificate. Certificates that are suspended, withdrawn or expired download with a watermark. On the Print page you can also tick *Mark as specimen*.
 
 **Statuses**
 | Status | What visitors see |
@@ -36,7 +41,7 @@ To cancel a certificate, set it to **Withdrawn** rather than deleting it. A dele
 | **Standards** | Every certification programme: page text, who it's for, benefits, audit focus, FAQs. Turn off "Show on website" to hide one, and "Feature on the home page" to choose the home-page cards. |
 | **Certificate design** | Issuer name, certificate titles, signatory name and signature image, seals, accreditation code, small print, QR code on/off |
 | **Accreditation & policies** | Accreditation details and the impartiality, complaints, appeals, suspension and mark-use policies |
-| **Site settings** | Phone, WhatsApp, email, address, map, hours, social links, logo, announcement bar |
+| **Site settings** | Phone, WhatsApp, email, hours, social links, logo, share image, announcement bar |
 | **Home page** | Hero text, figures, why-us, certification journey, industries, testimonials, which sections show |
 | **About, FAQs, Legal pages, Menu, Pages & SEO** | As named |
 | **Inbox** | Quote requests, enquiries/complaints and reports of suspicious certificates, with status and notes |

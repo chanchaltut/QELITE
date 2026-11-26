@@ -74,7 +74,6 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
   const verifyHref = qrHref || `${site}/verify?cert=${encodeURIComponent(cert.number || '')}`;
   const verifyLine = (t.verifyNote || '').replace('{site}', host);
   const seals = (t.seals || []).filter((s) => real(s.image));
-  const address = (t.issuerAddress || []).filter(real);
   const sig = t.signatory || {};
   const sealId = `seal-${String(cert.number || 'certificate').replace(/[^A-Za-z0-9]/g, '')}`;
   const contentRef = useRef(null);
@@ -113,8 +112,8 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
       <CertificateBackground />
 
       {/* Content */}
-      <div ref={contentRef} className="relative flex h-full flex-col px-[70px] pb-[46px] pt-[56px] text-center">
-        <img src="/qeliteLogoNavy.svg" alt={issuer} className="mx-auto h-[78px] w-auto" />
+      <div ref={contentRef} data-cert-layer="content" className="relative flex h-full flex-col px-[70px] pb-[46px] pt-[56px] text-center">
+        <img src="/qeliteLogoNavy.svg" alt={issuer} data-cert-part="logo" className="mx-auto h-[78px] w-auto" />
 
         <div ref={bodyRef}>
         <h2 style={{ ...script, color: NAVY }} className="mt-4 text-[56px] leading-[1.1]">{cert.title || 'Certificate of Registration'}</h2>
@@ -155,20 +154,17 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
         <div className="mt-auto grid pt-2 grid-cols-[1fr_auto_1fr] items-end gap-5 text-left">
           <div>
             <div className="flex h-[52px] items-end">
-              {real(sig.signature) && <img src={img(sig.signature, 400)} alt="" className="max-h-[52px] w-auto max-w-[180px] object-contain" crossOrigin="anonymous" />}
+              {real(sig.signature) && <img src={img(sig.signature, 400)} alt="" data-cert-part="signature" className="max-h-[52px] w-auto max-w-[180px] object-contain" crossOrigin="anonymous" />}
             </div>
             <div className="mt-1 w-[190px] border-t" style={{ borderColor: NAVY }} />
             {real(sig.name) && <p style={serif} className="mt-1 text-[13px] font-semibold">{sig.name}</p>}
             <p style={serif} className="text-[12.5px] italic text-[#24344A]">{real(sig.designation) ? sig.designation : 'Authorised Signatory'}</p>
             <p className="mt-1 font-sans text-[9.5px] font-bold uppercase tracking-[0.1em]">{issuer}</p>
-            {address.map((line) => (
-              <p key={line} className="font-sans text-[9.5px] leading-[1.35] text-[#24344A]">{line}</p>
-            ))}
             <p className="font-sans text-[9.5px] leading-[1.35] text-[#24344A]">{[host, SITE.email].filter(real).join('  ·  ')}</p>
           </div>
 
           <div className="flex flex-col items-center">
-            <div className="flex items-center gap-3">
+            <div data-cert-part="seals" className="flex items-center gap-3">
               <CertificateSeal standard={cert.standard} id={sealId} className="h-[112px] w-[112px]" />
               {seals.map((s) => (
                 <img key={s.image} src={img(s.image, 240)} alt={s.caption || ''} className="h-[88px] w-[88px] object-contain" crossOrigin="anonymous" />
@@ -180,7 +176,7 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
           <div className="flex flex-col items-end">
             {t.showQr !== false && cert.number && (
               <>
-                <div className="border bg-white p-1" style={{ borderColor: `${NAVY}55` }}>
+                <div data-cert-part="qr" className="border bg-white p-1" style={{ borderColor: `${NAVY}55` }}>
                   <QrCode value={verifyHref} className="h-[84px] w-[84px]" label="Scan to verify this certificate" />
                 </div>
                 <p className="mt-1 font-sans text-[8.5px] font-semibold uppercase tracking-[0.16em] text-[#4A586C]">Scan to verify</p>
@@ -197,7 +193,7 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
       </div>
 
       {watermark && (
-        <div className="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden="true">
+        <div data-cert-layer="watermark" className="pointer-events-none absolute inset-0 grid place-items-center" aria-hidden="true">
           <p style={{ ...serif, color: '#A32A1E' }} className="-rotate-[38deg] whitespace-nowrap text-[128px] font-semibold uppercase tracking-[0.16em] opacity-[0.11]">
             {watermark}
           </p>

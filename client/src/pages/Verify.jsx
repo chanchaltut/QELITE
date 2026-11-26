@@ -179,7 +179,7 @@ export default function Verify() {
   return (
     <>
       <Seo
-        title="Verify a Certificate — Online Certificate Register"
+        title="Verify a QELITE Certificate — Online Register"
         description={`Check whether a ${SITE.name} certificate is valid, suspended, withdrawn or expired. Enter the certificate number or scan the QR code on the certificate.`}
         path="/verify"
         jsonLd={[breadcrumbLd(crumbs), faqLd(VERIFICATION_FAQS)]}

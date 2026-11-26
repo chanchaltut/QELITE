@@ -4,11 +4,13 @@ import Seo, { breadcrumbLd, faqLd } from '../lib/seo';
 import { SITE } from '../data/site';
 import { GENERAL_FAQS, VERIFICATION_FAQS } from '../data/content';
 import { STANDARDS } from '../data/standards';
+import { brandFaqs } from '../lib/brand-faqs';
 import { PageHero, Accordion } from '../components/ui';
 
 export default function FAQ() {
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'FAQs', path: '/faqs' }];
   const groups = [
+    { id: 'about', title: `About ${SITE.name}`, items: brandFaqs() },
     { id: 'general', title: 'Certification', items: GENERAL_FAQS },
     { id: 'verification', title: 'Verification', items: VERIFICATION_FAQS },
     ...STANDARDS.filter((s) => s.faqs?.length).map((s) => ({ id: s.slug, title: s.code, items: s.faqs.filter((f) => f.q && f.a) })),
@@ -17,8 +19,8 @@ export default function FAQ() {
   return (
     <>
       <Seo
-        title="Frequently Asked Questions — Certification & Verification"
-        description={`Answers about ISO certification with ${SITE.name}: process, timelines, fees, validity, transfers and how to verify a certificate.`}
+        title="QELITE FAQs — ISO Certification & Verification"
+        description={`What is ${SITE.name}, how ISO certification works in India, timelines, fees, validity, transfers and how to verify a ${SITE.name} certificate.`}
         path="/faqs"
         jsonLd={[breadcrumbLd(crumbs), faqLd(groups.flatMap((g) => g.items))]}
       />
@@ -31,7 +33,7 @@ export default function FAQ() {
               {groups.map((g) => (
                 <li key={g.id} className="shrink-0">
                   <a href={`#${g.id}`} className="chip lg:flex lg:w-full lg:justify-between lg:rounded-lg lg:border-0 lg:bg-transparent lg:px-3 lg:py-2 lg:text-[0.9375rem] lg:hover:bg-paper">
-                    <span className={g.id === g.title.toLowerCase() ? '' : 'code'}>{g.title}</span>
+                    <span className={g.id === 'about' || g.id === g.title.toLowerCase() ? '' : 'code'}>{g.title}</span>
                     <span className="hidden text-xs text-muted lg:inline">{g.items.length}</span>
                   </a>
                 </li>

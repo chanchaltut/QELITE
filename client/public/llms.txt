@@ -1,0 +1,47 @@
+# QELITE
+
+> QELITE is a management system certification body for organisations across India. It audits and certifies to ISO and industry standards, including quality, environment, health and safety, food safety, information security and medical devices, and every certificate it issues can be checked online at qelite.in/verify.
+
+- Name: QELITE (QELITE Certification Services)
+- What it does: management system certification (ISO and industry standards) and an online certificate register
+- Where: organisations across India; audits on site, and remotely where the standard allows
+- Website: https://www.qelite.in
+- Verify a QELITE certificate: https://www.qelite.in/verify (enter the exact certificate number or scan the QR code on the certificate)
+- Contact: contact@qelite.in
+
+Certificate records are not listed here or anywhere on the site. To check a certificate, a person must enter its exact number at https://www.qelite.in/verify; the register cannot be browsed or searched by company name. The online register is the authoritative record of a certificate's status.
+
+## Main pages
+
+- [Home](https://www.qelite.in/): QELITE — Management System Certification
+- [Verify a certificate](https://www.qelite.in/verify): check whether a QELITE certificate is valid, suspended, withdrawn or expired
+- [Certification programmes](https://www.qelite.in/certifications): every standard QELITE certifies to
+- [About QELITE](https://www.qelite.in/about): how QELITE works and what it stands for
+- [Accreditation and policies](https://www.qelite.in/accreditation): impartiality, confidentiality, complaints, appeals, suspension and withdrawal
+- [FAQs](https://www.qelite.in/faqs): certification process, timelines, fees, validity and verification
+- [Contact and quotes](https://www.qelite.in/contact): request a certification quote
+
+## Certification programmes
+
+- [ISO 9001:2015 certification — Quality Management System](https://www.qelite.in/certifications/iso-9001): The world’s most widely used management standard. It shows customers that you deliver consistently and keep improving.
+- [ISO 14001:2015 certification — Environmental Management System](https://www.qelite.in/certifications/iso-14001): Shows that you manage your environmental impact, meet your legal obligations and work to reduce waste and emissions.
+- [ISO 45001:2018 certification — Occupational Health & Safety Management System](https://www.qelite.in/certifications/iso-45001): The international standard for keeping workers safe. It replaced OHSAS 18001 and focuses on preventing injury and ill health.
+- [ISO 13485:2016 certification — Medical Devices — Quality Management System](https://www.qelite.in/certifications/iso-13485): The quality standard for organisations that design, make, install, service or supply medical devices.
+- [ISO 22000:2018 certification — Food Safety Management System](https://www.qelite.in/certifications/iso-22000): Combines HACCP principles with a full management system, for any organisation in the food chain.
+- [ISO/IEC 27001:2022 certification — Information Security Management System](https://www.qelite.in/certifications/iso-27001): Protects the confidentiality, integrity and availability of information, and is often required by enterprise clients.
+- [HACCP certification — Hazard Analysis & Critical Control Points](https://www.qelite.in/certifications/haccp): A focused food safety certification based on the Codex HACCP principles, ideal as a first step for smaller food businesses.
+- [ISO 50001:2018 certification — Energy Management System](https://www.qelite.in/certifications/iso-50001): A systematic way to measure, manage and reduce energy use, with results you can show in numbers.
+- [ISO 22301:2019 certification — Business Continuity Management System](https://www.qelite.in/certifications/iso-22301): Proves that you can keep critical services running through disruption, and recover quickly when something goes wrong.
+- [ISO 37001:2016 certification — Anti-bribery Management System](https://www.qelite.in/certifications/iso-37001): Shows that reasonable and proportionate measures are in place to prevent, detect and respond to bribery.
+- [ISO 21001:2018 certification — Educational Organisations Management System](https://www.qelite.in/certifications/iso-21001): A quality standard built for schools, colleges, training institutes and e-learning providers.
+- [ISO/IEC 20000-1:2018 certification — IT Service Management System](https://www.qelite.in/certifications/iso-20000-1): The international standard for planning, delivering and improving IT services, aligned with ITIL practice.
+- [GMP certification — Good Manufacturing Practice](https://www.qelite.in/certifications/gmp): Independent assessment of manufacturing practices for cosmetics, nutraceuticals, food supplements and similar products.
+
+## Contact
+
+- Email: contact@qelite.in
+- Website: https://www.qelite.in
+
+## Optional
+
+- [Full text for AI assistants](https://www.qelite.in/llms-full.txt): about, standards, FAQs and policies in one file

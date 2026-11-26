@@ -36,15 +36,20 @@ export default function StandardDetail() {
   return (
     <>
       <Seo
-        title={`${s.code} Certification — ${s.title}`}
-        description={`${s.code} ${s.title} certification by ${SITE.name}. ${s.shortDesc}`}
+        title={`${s.code} Certification in India`}
+        description={`${s.code} ${s.title} certification in India by ${SITE.name}. ${s.shortDesc}`}
         path={path}
         jsonLd={[
           breadcrumbLd(crumbs),
           {
             '@context': 'https://schema.org',
             '@type': 'Service',
+            '@id': `${SITE.url}${path}#service`,
             name: `${s.code} certification`,
+            alternateName: `${s.code.split(':')[0]} certification in India`,
+            category: s.family,
+            areaServed: { '@type': 'Country', name: 'India' },
+            audience: { '@type': 'BusinessAudience', name: (s.whoFor || []).join('; ') || undefined },
             serviceType: `${s.title} certification`,
             description: s.overview,
             provider: { '@id': `${SITE.url}/#organization` },

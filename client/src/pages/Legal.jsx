@@ -1,11 +1,10 @@
 import React from 'react';
 import Seo from '../lib/seo';
-import { SITE, fullAddress } from '../data/site';
+import { SITE } from '../data/site';
 import { LEGAL_UPDATED, PRIVACY, TERMS } from '../data/legal';
 import { PageHero } from '../components/ui';
 
 function LegalPage({ title, path, sections, description }) {
-  const address = fullAddress();
   return (
     <>
       <Seo title={title} description={description} path={path} noindex />
@@ -22,7 +21,6 @@ function LegalPage({ title, path, sections, description }) {
           </ol>
           <div className="mt-14 rounded-card bg-paper p-7 text-sm leading-relaxed text-ink-800">
             <p className="font-semibold text-ink-900">{SITE.legalName}</p>
-            {address && <p>{address}</p>}
             <p>{SITE.email}</p>
           </div>
         </div>

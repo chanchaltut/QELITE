@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import Seo, { breadcrumbLd } from '../lib/seo';
-import { SITE, filled, fullAddress, hasPhone, hasWhatsapp, waLink } from '../data/site';
+import { SITE, filled, hasPhone, hasWhatsapp, waLink } from '../data/site';
 import { STANDARDS } from '../data/standards';
 import { submitForm } from '../lib/api';
 import { PageHero } from '../components/ui';
@@ -64,12 +64,11 @@ export default function Contact() {
     hasPhone() && { icon: 'ri-phone-line', label: 'Call', value: SITE.phone.display, href: `tel:${SITE.phone.tel}` },
     hasWhatsapp() && { icon: 'ri-whatsapp-line', label: 'WhatsApp', value: filled(SITE.whatsappDisplay) ? SITE.whatsappDisplay : 'Chat with us', href: waLink(), external: true },
   ].filter(Boolean);
-  const address = fullAddress();
 
   return (
     <>
       <Seo
-        title="Contact & Quotes — Request a Certification Quote"
+        title="Contact QELITE — Request a Certification Quote"
         description={`Request a fixed-fee certification quote from ${SITE.name}, or contact us with a question, complaint or appeal. Email ${SITE.email}.`}
         path="/contact"
         jsonLd={[breadcrumbLd(crumbs), { '@context': 'https://schema.org', '@type': 'ContactPage', name: `Contact ${SITE.name}`, url: `${SITE.url}/contact` }]}
@@ -104,20 +103,9 @@ export default function Contact() {
 
             <div className="on-dark rounded-card bg-ink-900 p-7 text-white">
               <p className="text-sm font-semibold text-seal">{SITE.legalName}</p>
-              {address ? <p className="mt-3 font-serif text-[1.375rem] leading-snug text-white">{address}</p> : <p className="mt-3 text-sm text-white/70">Audits are carried out on site across India and remotely where the standard allows.</p>}
+              <p className="mt-3 text-sm text-white/70">Audits are carried out on site across India and remotely where the standard allows.</p>
               {filled(SITE.hours) && <p className="mt-4 flex items-center gap-2 text-sm text-white/70"><i className="ri-time-line text-seal" /> {SITE.hours}</p>}
-              {filled(SITE.address?.mapUrl) && (
-                <a href={SITE.address.mapUrl} target="_blank" rel="noopener noreferrer" className="btn-primary btn-sm mt-6">
-                  <i className="ri-direction-line" /> Get directions
-                </a>
-              )}
             </div>
-
-            {filled(SITE.address?.mapEmbedUrl) && (
-              <div className="aspect-[4/3] overflow-hidden rounded-card bg-paper">
-                <iframe title="Office location" src={SITE.address.mapEmbedUrl} className="h-full w-full" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-              </div>
-            )}
           </div>
 
           <div className="rounded-panel border border-ink-900 bg-white p-6 sm:p-12">

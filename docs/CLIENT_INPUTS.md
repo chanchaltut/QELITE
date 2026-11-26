@@ -6,13 +6,12 @@ Anything not yet provided is hidden on the live site until it is filled in. Once
 - ✅ Final **logo** and favicon are in place across the site, certificates and portfolio PDF.
 - Domain **qelite.in** and email **contact@qelite.in** are chosen, but the domain is not purchased yet
 - **Legal name** of the certification body as it should appear on certificates (currently "QELITE Certification Services")
-- **Office address**, Google Maps link, office hours
+- Office hours (optional). _No office address is published: on 26 Nov 2026 the client asked for QELITE to be presented by name only._
 - **Phone** and **WhatsApp** numbers (the call/WhatsApp buttons appear once these are entered)
 - Social media links, if any
 
 ## 2. Certificate design
 - **Signatory**: name, designation and a signature image (transparent PNG)
-- **Issuer address** lines to print on certificates
 - **Accreditation code** and **seal/mark images**, but only marks QELITE is licensed to use
 - Confirm the certificate titles: "Certificate of Registration" / "Certificate of Compliance"
 - Confirm the **certificate numbering scheme** (e.g. `QMS/26Q00001`)

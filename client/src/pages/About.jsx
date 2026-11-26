@@ -1,9 +1,10 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import Seo, { breadcrumbLd } from '../lib/seo';
+import Seo, { breadcrumbLd, faqLd } from '../lib/seo';
+import { brandFaqs } from '../lib/brand-faqs';
 import { SITE } from '../data/site';
 import { ABOUT, LEADERSHIP, WHY_US } from '../data/content';
-import { PageHero, SectionHeading, useReveal } from '../components/ui';
+import { Accordion, PageHero, SectionHeading, useReveal } from '../components/ui';
 import Guilloche from '../components/ui/Guilloche';
 import { CTABand } from '../components/Blocks';
 import { img } from '../lib/images';
@@ -12,14 +13,28 @@ export default function About() {
   const ref = useReveal();
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
   const story = (ABOUT.story || []).filter(Boolean);
+  const faqs = brandFaqs();
 
   return (
     <>
       <Seo
-        title="About QELITE — Management System Certification"
+        title="About QELITE — ISO Certification Body"
         description={`${SITE.legalName}: impartial, competent audits and certificates anyone can verify. Learn how we work and what we stand for.`}
         path="/about"
-        jsonLd={breadcrumbLd(crumbs)}
+        jsonLd={[
+          breadcrumbLd(crumbs),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            '@id': `${SITE.url}/about#page`,
+            url: `${SITE.url}/about`,
+            name: `About ${SITE.name}`,
+            about: { '@id': `${SITE.url}/#organization` },
+            mainEntity: { '@id': `${SITE.url}/#organization` },
+            inLanguage: 'en-IN',
+          },
+          faqs.length ? faqLd(faqs) : null,
+        ]}
       />
       <PageHero crumbs={crumbs} eyebrow="About QELITE" title={ABOUT.heading} />
 
@@ -100,6 +115,15 @@ export default function About() {
           </div>
           <div className="container-site mt-12">
             <Link to="/accreditation" className="text-link text-[0.9375rem]">Read our accreditation and certification policies</Link>
+          </div>
+        </section>
+      )}
+
+      {faqs.length > 0 && (
+        <section className="bg-paper py-20 sm:py-24" id="about-qelite">
+          <div className="container-site grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <SectionHeading eyebrow="Quick answers" title={`About ${SITE.name},`} accent="in brief." />
+            <Accordion items={faqs} defaultOpen={0} />
           </div>
         </section>
       )}

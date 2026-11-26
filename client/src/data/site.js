@@ -6,6 +6,9 @@
 //  Any value wrapped in [square brackets] is a PLACEHOLDER awaiting the
 //  client's input. Placeholders are never shown on the live site: the
 //  element that would display one is skipped instead.
+//
+//  No office address is published (client's decision, Nov 2026): QELITE is
+//  presented by name only, serving organisations across India.
 // ═══════════════════════════════════════════════════════════
 
 import { fromContent } from '../lib/content.js';
@@ -18,7 +21,7 @@ export const SITE_DEFAULT = {
   legalName: 'QELITE Certification Services',
   tagline: 'Management System Certification',
   description:
-    'QELITE audits and certifies management systems to ISO and industry standards, including quality, environment, health and safety, food safety, information security and medical devices. Every certificate it issues can be checked online.',
+    'QELITE is a management system certification body for organisations across India. It audits and certifies to ISO and industry standards, including quality, environment, health and safety, food safety, information security and medical devices, and every certificate it issues can be checked online at qelite.in/verify.',
 
   url: 'https://www.qelite.in',
   domain: 'qelite.in',
@@ -30,17 +33,6 @@ export const SITE_DEFAULT = {
   whatsapp: '',
   whatsappDisplay: '[WhatsApp number]',
   email: 'contact@qelite.in',
-
-  address: {
-    street: '[Office address]',
-    city: '[City]',
-    region: '',
-    postalCode: '',
-    country: 'India',
-    countryCode: 'IN',
-    mapUrl: '',
-    mapEmbedUrl: '',
-  },
 
   hours: '[Mon – Sat, 10:00 AM – 6:00 PM]',
   founded: '[Year established]',
@@ -71,11 +63,6 @@ export const filled = (v) => typeof v === 'string' && v.trim() !== '' && !isPlac
 
 export const hasPhone = () => filled(SITE.phone?.display) && filled(SITE.phone?.tel);
 export const hasWhatsapp = () => filled(SITE.whatsapp);
-
-export const fullAddress = () => {
-  const a = SITE.address || {};
-  return [a.street, a.city, a.postalCode, a.country].filter(filled).join(', ');
-};
 
 export const waLink = (message = `Hello ${SITE.name}, I would like to know more about certification.`) =>
   `https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent(message)}`;

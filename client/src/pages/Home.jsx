@@ -24,8 +24,8 @@ export default function Home() {
   return (
     <>
       <Seo
-        title="ISO Certification & Online Certificate Verification"
-        description={`${SITE.name} certifies management systems to ISO 9001, ISO 14001, ISO 45001, ISO 13485, ISO 22000, ISO/IEC 27001 and more. Verify any QELITE certificate online in seconds.`}
+        title="ISO Certification Body in India"
+        description={`${SITE.name} is an ISO certification body for organisations across India: ISO 9001, 14001, 45001, 22000, 27001, 13485 and more. Verify any QELITE certificate online.`}
         path="/"
         jsonLd={faqLd(GENERAL_FAQS)}
       />

@@ -7,7 +7,7 @@
 import { SITE_DEFAULT, NAV_DEFAULT } from './site.js';
 import {
   HERO_DEFAULT, WHY_US_DEFAULT, JOURNEY_DEFAULT, INDUSTRIES_DEFAULT, TESTIMONIALS_DEFAULT, HOME_SECTIONS_DEFAULT,
-  ABOUT_DEFAULT, GENERAL_FAQS_DEFAULT, VERIFICATION_FAQS_DEFAULT,
+  ABOUT_DEFAULT, ABOUT_FAQS_DEFAULT, GENERAL_FAQS_DEFAULT, VERIFICATION_FAQS_DEFAULT,
 } from './content.js';
 import { STANDARDS_DEFAULT } from './standards.js';
 import { CERTIFICATE_DEFAULT, ACCREDITATION_DEFAULT } from './certification.js';
@@ -33,7 +33,7 @@ export function buildDefaults() {
     certificate: CERTIFICATE_DEFAULT,
     accreditation: ACCREDITATION_DEFAULT,
     about: ABOUT_DEFAULT,
-    faqs: { general: GENERAL_FAQS_DEFAULT, verification: VERIFICATION_FAQS_DEFAULT },
+    faqs: { about: ABOUT_FAQS_DEFAULT, general: GENERAL_FAQS_DEFAULT, verification: VERIFICATION_FAQS_DEFAULT },
     legal: { updated: LEGAL_UPDATED_DEFAULT, privacy: PRIVACY_DEFAULT, terms: TERMS_DEFAULT },
     inbox: { notifyEmails: SITE_DEFAULT.email },
   });

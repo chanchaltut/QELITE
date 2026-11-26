@@ -1,0 +1,413 @@
+# QELITE — full reference
+
+> QELITE is a management system certification body for organisations across India. It audits and certifies to ISO and industry standards, including quality, environment, health and safety, food safety, information security and medical devices, and every certificate it issues can be checked online at qelite.in/verify.
+
+- Name: QELITE (QELITE Certification Services)
+- What it does: management system certification (ISO and industry standards) and an online certificate register
+- Where: organisations across India; audits on site, and remotely where the standard allows
+- Website: https://www.qelite.in
+- Verify a QELITE certificate: https://www.qelite.in/verify (enter the exact certificate number or scan the QR code on the certificate)
+- Contact: contact@qelite.in
+
+Certificate records are not published in this file or anywhere on the site. Check a certificate at https://www.qelite.in/verify with its exact number.
+
+# About QELITE
+
+QELITE was set up to make management system certification easier to buy, easier to plan for and easier to trust. Too many organisations reach certification without knowing what the audit will look at, what the full cycle will cost, or how a customer can check the certificate they were handed.
+
+We work the other way around. Scope, audit days and fees are agreed in writing before work starts. Audits are run by people who understand your sector. And every certificate we issue is published in a live register that anyone can check with the certificate number or by scanning the QR code.
+
+Behind that sits a simple principle: a certificate is only worth something if the audit behind it was impartial and competent, and if its status can be confirmed at any time.
+
+Mission: To issue certificates that mean what they say, backed by impartial audits and verifiable by anyone, at any time.
+
+Values:
+- Impartiality: Certification decisions are separated from audit and commercial roles, and conflicts of interest are declared and managed.
+- Competence: Auditors are qualified for the standards and sectors they audit, and their performance is monitored.
+- Transparency: Clear scopes, written fees and a public register of certificate status.
+- Confidentiality: What we see during an audit stays with us, unless the law requires otherwise.
+
+How QELITE works:
+- Impartial by design: No auditor reviews work they were involved in, and every certification decision is taken by someone who was not on the audit team.
+- Auditors who know your sector: Audit teams are matched to your industry, so the questions are relevant and the findings make practical sense.
+- One fee for the whole cycle: You get a written quote covering the initial audit, both surveillance audits and certificate issue, with no surprises in year two.
+- Certificates anyone can verify: Every certificate has a QR code and appears in our online register, so a buyer can confirm its status in seconds.
+- Audits on your timeline: Stage 1 and Stage 2 are scheduled around your operations, with remote options where the standard allows.
+- Reports in plain English: Findings are clear, graded and tied to the clause they relate to, so your team knows exactly what to do next.
+
+# Questions about QELITE
+
+### What is QELITE?
+
+QELITE (QELITE Certification Services, www.qelite.in) is a management system certification body. It audits organisations against ISO and industry standards, such as ISO 9001, ISO 14001, ISO 45001, ISO 22000, ISO/IEC 27001 and ISO 13485, and issues certificates that anyone can check on its online register at www.qelite.in/verify.
+
+### Does QELITE certify organisations across India?
+
+Yes. QELITE certifies organisations across India. Audits are carried out on site, and remotely where the standard allows.
+
+### How do I verify a QELITE certificate?
+
+Open www.qelite.in/verify and enter the certificate number exactly as printed, or scan the QR code on the certificate. The register shows whether the certificate is valid, suspended, withdrawn or expired. Spaces, slashes and hyphens in the number do not matter.
+
+### How can I tell if a QELITE certificate is genuine?
+
+Check it on the QELITE online register at www.qelite.in/verify. The register is the authoritative record: if the number is not found, or the details differ from the paper certificate, the certificate should not be relied on. Please report it to QELITE so it can be investigated.
+
+### How do I get ISO certification from QELITE?
+
+Send a quote request through www.qelite.in/contact with the standard, your headcount and your sites. QELITE replies with the audit days and a fixed fee for the whole three-year cycle. Certification is a two-stage audit, followed by an independent certification decision and annual surveillance audits.
+
+### How do I choose the best ISO certification body in India?
+
+Choose a body whose certificates your customers accept and can check. Ask whether certification decisions are made independently of the auditor, whether auditors know your sector, whether the fee for the full three-year cycle is agreed in writing, and whether every certificate can be verified online. QELITE works this way: independent certification decisions, sector-qualified auditors, written fixed fees for the full cycle, and a public online register with a QR code on every certificate.
+
+### Which ISO standards does QELITE certify?
+
+QELITE certifies to ISO 9001:2015 (Quality Management System), ISO 14001:2015 (Environmental Management System), ISO 45001:2018 (Occupational Health & Safety Management System), ISO 13485:2016 (Medical Devices — Quality Management System), ISO 22000:2018 (Food Safety Management System), ISO/IEC 27001:2022 (Information Security Management System), HACCP (Hazard Analysis & Critical Control Points), ISO 50001:2018 (Energy Management System), ISO 22301:2019 (Business Continuity Management System), ISO 37001:2016 (Anti-bribery Management System), ISO 21001:2018 (Educational Organisations Management System), ISO/IEC 20000-1:2018 (IT Service Management System), GMP (Good Manufacturing Practice). Each standard has its own page at qelite.in/certifications.
+
+### How do I contact QELITE?
+
+Email contact@qelite.in or use the contact form at qelite.in/contact. A certification coordinator replies within one working day.
+
+# Certification questions
+
+### What does certification involve?
+
+Certification is a two-stage audit. Stage 1 reviews your documentation and readiness, and Stage 2 confirms that your management system is implemented and effective. Once any nonconformities are closed, an independent reviewer makes the certification decision and the certificate is issued.
+
+### How long does it take?
+
+Organisations with their system already in place usually complete certification in four to eight weeks from application. Larger, multi-site or higher-risk scopes take longer. We give you a timeline with the quote.
+
+### How much does certification cost?
+
+Fees depend on the standard, your headcount, the number of sites and the complexity of your activities, which together set the number of audit days. We quote a fixed fee for the whole three-year cycle: initial certification and both surveillance audits.
+
+### How long is a certificate valid?
+
+Three years, subject to satisfactory surveillance audits in years one and two. The surveillance and re-certification dates are printed on the certificate.
+
+### Can we transfer an existing certificate to QELITE?
+
+Usually, yes, provided the current certificate is valid and there are no open major nonconformities. We review your current certificate and last audit report before accepting the transfer.
+
+### Can one audit cover several standards?
+
+Yes. ISO 9001, ISO 14001 and ISO 45001, for example, share the same structure and can be audited together as an integrated management system, which reduces total audit time.
+
+# Certificate verification questions
+
+### Where do I find the certificate number?
+
+It is printed on the certificate below the scope of activities, after “Certificate No.”. Scanning the QR code on the certificate opens this page with the number already filled in.
+
+### What do the statuses mean?
+
+Valid: the certificate is current. Suspended: certification is temporarily on hold and must not be claimed. Withdrawn: certification has been cancelled. Expired: the three-year cycle ended without re-certification.
+
+### The certificate is not found. What should I do?
+
+Check the number character by character; letters such as O and digits such as 0 are easy to confuse. Spaces, slashes and hyphens do not matter. If it still is not found, the certificate was not issued by QELITE. Please report it to us so we can investigate.
+
+### Can I see a copy of the certificate?
+
+For valid certificates, a copy is shown under the verification result. The register is the authoritative record. If a printed certificate differs from the register, the register is correct.
+
+### Is the register public?
+
+Anyone with a certificate number can check it. To protect our clients, the register cannot be browsed or searched by company name.
+
+# Certification programmes
+
+## ISO 9001:2015 certification — Quality Management System
+
+URL: https://www.qelite.in/certifications/iso-9001
+
+ISO 9001 sets out the requirements for a quality management system: how you understand customer needs, plan and control your work, manage risk, and measure and improve results. Certification shows tender committees, customers and partners that your processes are defined, followed and reviewed. It does not mean you never make mistakes; it means you find them, fix them and learn from them.
+
+Who it is for:
+- Manufacturers and engineering firms
+- Service providers and consultancies
+- Suppliers bidding for government and PSU tenders
+- Exporters whose buyers ask for certified suppliers
+
+Benefits:
+- Meets a common requirement in tenders and vendor registration
+- Fewer errors, rework and customer complaints
+- Clear responsibilities and documented ways of working
+- A framework for continual improvement that management can see
+
+#### How long does ISO 9001 certification take?
+
+Most organisations that already have their system in place complete the Stage 1 and Stage 2 audits within four to eight weeks. The exact time depends on size, the number of sites and how ready your documentation is.
+
+#### Do we need to be a large company?
+
+No. ISO 9001 works for organisations of any size, from a five-person service firm to a multi-site manufacturer. The audit duration is scaled to your headcount and complexity.
+
+## ISO 14001:2015 certification — Environmental Management System
+
+URL: https://www.qelite.in/certifications/iso-14001
+
+ISO 14001 helps an organisation identify the environmental aspects of what it does, such as energy, emissions, effluents, waste and resource use, and control them systematically. It is built around compliance with environmental law and measurable improvement. Certification gives regulators, investors and customers independent evidence that environmental risk is being managed.
+
+Who it is for:
+- Manufacturing and process industries
+- Construction and infrastructure contractors
+- Companies reporting on ESG and sustainability
+- Suppliers to multinational buyers with green procurement rules
+
+Benefits:
+- Better control of legal and permit compliance
+- Lower consumption of energy, water and materials
+- Stronger ESG and sustainability reporting
+- Preferred-supplier status with environmentally conscious buyers
+
+#### Do we need all our environmental permits before certification?
+
+You need to know which legal requirements apply to you and show how you are meeting them. Where something is pending, the audit looks at whether you have identified it and are managing it.
+
+## ISO 45001:2018 certification — Occupational Health & Safety Management System
+
+URL: https://www.qelite.in/certifications/iso-45001
+
+ISO 45001 provides a framework to identify hazards, assess and control occupational health and safety risks, involve workers, and comply with safety law. It replaced OHSAS 18001 and puts more emphasis on leadership and worker participation. Certification is increasingly required by principal employers, EPC contractors and public-sector buyers.
+
+Who it is for:
+- Factories, plants and warehouses
+- Construction, installation and maintenance contractors
+- Hospitals, laboratories and facility operators
+- Any employer with significant on-site risk
+
+Benefits:
+- Fewer incidents, lost-time injuries and disruptions
+- Evidence of due diligence for regulators and insurers
+- Meets contractor pre-qualification requirements
+- A safety culture that involves the workforce
+
+#### We hold OHSAS 18001. What changes?
+
+OHSAS 18001 has been withdrawn. ISO 45001 adds a stronger focus on leadership, worker participation and the context of the organisation. We can review your existing system and plan a migration audit.
+
+## ISO 13485:2016 certification — Medical Devices — Quality Management System
+
+URL: https://www.qelite.in/certifications/iso-13485
+
+ISO 13485 is a quality management standard written specifically for the medical device sector. It stresses regulatory compliance, risk management, traceability, validation and control of suppliers across the device lifecycle. Certification is widely expected by hospitals, distributors and regulators, and supports regulatory filings in many markets.
+
+Who it is for:
+- Medical device manufacturers and contract manufacturers
+- Medical gas pipeline, OT and ICU installation firms
+- Distributors, importers and service providers for devices
+- Component and sterilisation suppliers
+
+Benefits:
+- Supports regulatory and hospital tender requirements
+- Risk-based control across design, production and service
+- Full traceability and controlled records
+- Confidence for distributors and healthcare buyers
+
+#### Can installation and servicing companies be certified?
+
+Yes. ISO 13485 applies to any organisation involved in the device lifecycle, including installation, commissioning and servicing. The scope on the certificate states exactly which activities are covered.
+
+## ISO 22000:2018 certification — Food Safety Management System
+
+URL: https://www.qelite.in/certifications/iso-22000
+
+ISO 22000 brings together prerequisite programmes, HACCP principles and a management-system structure to control food safety hazards from farm to fork. It applies to producers, processors, packers, caterers, storage and transport providers and suppliers of food-contact materials. Certification demonstrates a systematic, preventive approach to food safety.
+
+Who it is for:
+- Food and beverage manufacturers and processors
+- Restaurants, caterers and cloud kitchens
+- Cold-chain, storage and logistics providers
+- Packaging and food-contact material suppliers
+
+Benefits:
+- Prevents contamination and costly recalls
+- Supports FSSAI compliance and buyer audits
+- Builds trust with retailers and export markets
+- Clear hazard control throughout the supply chain
+
+#### What is the difference between ISO 22000 and HACCP?
+
+HACCP is a method for analysing and controlling food safety hazards. ISO 22000 includes HACCP and adds a complete management system around it, covering leadership, planning, documentation, internal audit and improvement.
+
+## ISO/IEC 27001:2022 certification — Information Security Management System
+
+URL: https://www.qelite.in/certifications/iso-27001
+
+ISO/IEC 27001 sets out how to establish, run and improve an information security management system. Information risks are assessed and treated using controls from Annex A, which cover organisational, people, physical and technological measures. Certification is increasingly a condition of doing business with banks, enterprises and overseas clients.
+
+Who it is for:
+- IT, SaaS and software development companies
+- BPOs, KPOs and data-processing service providers
+- Fintech, healthcare and other data-heavy businesses
+- Vendors answering enterprise security questionnaires
+
+Benefits:
+- Answers client security due diligence in one step
+- Reduces the likelihood and impact of data breaches
+- Supports data-protection compliance
+- Gives management a clear view of information risk
+
+#### We are certified to the 2013 version. Do we need to transition?
+
+Yes. Certificates to ISO/IEC 27001:2013 have reached the end of their transition period. Certification to the 2022 edition is assessed against the updated Annex A controls.
+
+## HACCP certification — Hazard Analysis & Critical Control Points
+
+URL: https://www.qelite.in/certifications/haccp
+
+HACCP certification confirms that a food business has identified the biological, chemical and physical hazards in its process, set critical control points and critical limits, and monitors and records them. It follows the Codex Alimentarius principles and suits businesses that need a recognised food safety credential without a full management system.
+
+Who it is for:
+- Small and mid-sized food manufacturers
+- Hotels, restaurants and caterers
+- Dairy, bakery, spice and snack units
+- Food exporters starting their certification journey
+
+Benefits:
+- A recognised food safety credential
+- Systematic control of critical hazards
+- Easier buyer and FSSAI inspections
+- A foundation for ISO 22000 later
+
+## ISO 50001:2018 certification — Energy Management System
+
+URL: https://www.qelite.in/certifications/iso-50001
+
+ISO 50001 helps organisations establish an energy baseline, identify significant energy uses, set energy performance indicators and improve them over time. It turns energy efficiency from a one-off project into a managed process, and supports reporting obligations for large energy consumers.
+
+Who it is for:
+- Energy-intensive manufacturers
+- Commercial buildings and campuses
+- Designated consumers under energy-efficiency rules
+- Companies with net-zero targets
+
+Benefits:
+- Measurable reduction in energy cost
+- Data-driven energy decisions
+- Supports emissions and ESG reporting
+- Integrates with ISO 14001
+
+## ISO 22301:2019 certification — Business Continuity Management System
+
+URL: https://www.qelite.in/certifications/iso-22301
+
+ISO 22301 sets out how to identify the activities that matter most, assess the impact of disruption, and put in place tested strategies and plans to continue and recover. It is valued by clients in banking, IT services and critical supply chains, who need assurance that their suppliers will not fail when they are needed most.
+
+Who it is for:
+- IT and outsourcing service providers
+- Banks, NBFCs and payment companies
+- Logistics and critical suppliers
+- Data centres and telecom operators
+
+Benefits:
+- Shorter, controlled recovery from incidents
+- Assurance for clients and regulators
+- Tested plans instead of untested documents
+- Better understanding of operational risk
+
+## ISO 37001:2016 certification — Anti-bribery Management System
+
+URL: https://www.qelite.in/certifications/iso-37001
+
+ISO 37001 specifies the controls an organisation needs to prevent bribery: an anti-bribery policy, a compliance function, risk assessment, due diligence on business associates, financial and non-financial controls, training and reporting channels. Certification supports good governance and is increasingly asked for by public-sector and international clients.
+
+Who it is for:
+- Companies working with government bodies
+- Infrastructure and EPC contractors
+- Organisations with agents and intermediaries
+- Exporters and multinational suppliers
+
+Benefits:
+- Demonstrates integrity to clients and regulators
+- Reduces legal and reputational risk
+- Structured due diligence on partners
+- Clear whistle-blowing and investigation process
+
+## ISO 21001:2018 certification — Educational Organisations Management System
+
+URL: https://www.qelite.in/certifications/iso-21001
+
+ISO 21001 adapts the principles of ISO 9001 to education. It focuses on the needs of learners and other beneficiaries, the design and delivery of educational programmes, assessment, and the competence of educators. It helps institutions show parents, students and accreditation bodies that teaching and administration are managed to a recognised standard.
+
+Who it is for:
+- Schools and colleges
+- Vocational and corporate training providers
+- Coaching institutes
+- E-learning platforms
+
+Benefits:
+- Learner-focused processes
+- Consistent programme design and assessment
+- Greater confidence for parents and partners
+- Supports institutional accreditation
+
+## ISO/IEC 20000-1:2018 certification — IT Service Management System
+
+URL: https://www.qelite.in/certifications/iso-20000-1
+
+ISO/IEC 20000-1 sets requirements for a service management system covering service planning, design, transition, delivery and improvement. It gives clients confidence that IT services are run through defined processes for incidents, changes, service levels and suppliers, rather than depending on individuals.
+
+Who it is for:
+- Managed service providers
+- In-house IT departments
+- Data centre and cloud operators
+- IT support and AMC providers
+
+Benefits:
+- Reliable, measurable service levels
+- Fewer outages through change control
+- A strong credential for IT tenders
+- Works alongside ISO/IEC 27001
+
+## GMP certification — Good Manufacturing Practice
+
+URL: https://www.qelite.in/certifications/gmp
+
+GMP certification assesses whether products are consistently produced and controlled to quality standards appropriate to their intended use. It covers premises, equipment, hygiene, raw-material control, documentation, batch records, quality control and complaint handling. Where a regulator licenses GMP for your product category, that licence remains a separate, mandatory requirement.
+
+Who it is for:
+- Cosmetics and personal-care manufacturers
+- Nutraceutical and food supplement units
+- Ayurvedic and herbal product makers
+- Contract and private-label manufacturers
+
+Benefits:
+- Consistent product quality, batch after batch
+- Readiness for buyer and regulator inspections
+- Controlled documentation and batch records
+- A credible quality signal for distributors
+
+# Policies
+
+### Impartiality
+
+QELITE identifies, analyses and documents any threat to impartiality arising from its activities, relationships and people, and acts to remove or minimise it. Auditors declare any prior relationship with a client and are not assigned where a conflict exists. Certification decisions are made by personnel who did not take part in the audit. Commercial considerations do not influence certification decisions.
+
+### Confidentiality
+
+Information obtained during certification activities is treated as confidential and is not disclosed to third parties without the client’s written consent, except where the law requires it. The online register shows only the details printed on the certificate and its current status.
+
+### Complaints
+
+Anyone may raise a complaint about QELITE or about an organisation we certify. Complaints can be sent by email or through the contact form. We acknowledge each complaint, investigate it with personnel who were not involved in the matter, and tell the complainant the outcome.
+
+### Appeals
+
+A client may appeal any certification decision, such as a refusal, suspension or withdrawal, in writing within 30 days. Appeals are reviewed by a person or panel independent of the original decision, and the outcome is communicated in writing.
+
+### Suspension, withdrawal and reduction of scope
+
+Certification may be suspended when a client fails to allow surveillance audits on time, has unresolved major nonconformities, or misuses the certificate. If the cause is not resolved within the stated period, certification is withdrawn or the scope is reduced. All status changes are reflected in the online register straight away.
+
+### Use of certificates and marks
+
+Certified clients may refer to their certification only within the certified scope and sites, and must not use the certification mark on products, product packaging or test reports in a way that implies product certification. Use of the mark must stop immediately on suspension or withdrawal.
+
+# Contact
+
+- Email: contact@qelite.in
+- Website: https://www.qelite.in

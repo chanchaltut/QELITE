@@ -15,6 +15,25 @@ export async function ensureContent(defaults) {
     await Content.create({ key, draft: defaults[key], published: defaults[key], updatedBy: 'initial import' });
   }
   if (missing.length) console.log(`[content] imported: ${missing.join(', ')}`);
+
+  // Fields added to the schema after a document was first imported (e.g. faqs.about) are
+  // filled from the built-in content, in both draft and published, without touching edits.
+  const docs = await Content.find({ key: { $in: CONTENT_KEYS.filter((k) => existing.has(k) && defaults[k]) } });
+  for (const doc of docs) {
+    const fields = Object.keys(CONTENT[doc.key]?.fields || {}).filter((f) => defaults[doc.key][f] !== undefined);
+    const add = (value) => {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) return [];
+      const gaps = fields.filter((f) => value[f] === undefined);
+      gaps.forEach((f) => { value[f] = defaults[doc.key][f]; });
+      return gaps;
+    };
+    const filled = [...new Set([...add(doc.draft), ...add(doc.published)])];
+    if (!filled.length) continue;
+    doc.markModified('draft');
+    doc.markModified('published');
+    await doc.save();
+    console.log(`[content] added new fields to ${doc.key}: ${filled.join(', ')}`);
+  }
 }
 
 export function describe(doc) {

@@ -17,7 +17,7 @@ export default function Accreditation() {
   return (
     <>
       <Seo
-        title="Accreditation, Impartiality & Certification Policies"
+        title="Accreditation & Certification Policies"
         description={`${SITE.name} accreditation details, impartiality commitment, complaints and appeals process, suspension and withdrawal rules, and use of certificates and marks.`}
         path="/accreditation"
         jsonLd={breadcrumbLd(crumbs)}

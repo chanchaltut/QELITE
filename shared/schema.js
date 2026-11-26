@@ -49,7 +49,7 @@ export const CONTENT = {
     title: 'Site settings',
     section: 'Website',
     icon: 'ri-settings-3-line',
-    description: 'Company name, contact details, address, social links, announcement bar and site-wide switches.',
+    description: 'Company name, contact details, social links, announcement bar and site-wide switches.',
     fields: {
       name: text('Brand name', { required: true, max: 60 }),
       legalName: text('Legal / certification body name', { required: true, max: 120, help: 'Printed on certificates and in the footer.' }),
@@ -62,16 +62,6 @@ export const CONTENT = {
       whatsapp: text('WhatsApp number', { max: 20, help: `Digits only with country code, e.g. 919900000000. ${HIDE_HELP}` }),
       whatsappDisplay: text('WhatsApp (as shown)', { max: 30 }),
       email: text('Email', { required: true, max: 120 }),
-      address: group('Office address', {
-        street: text('Street', { help: HIDE_HELP }),
-        city: text('City'),
-        region: text('State / region'),
-        postalCode: text('PIN code'),
-        country: text('Country'),
-        countryCode: text('Country code', { max: 2 }),
-        mapUrl: url('Google Maps link', { help: 'Used for “Get directions”.' }),
-        mapEmbedUrl: url('Map embed URL', { help: 'Google Maps → Share → Embed a map → copy only the src="…" link.' }),
-      }),
       hours: text('Office hours', { help: HIDE_HELP }),
       founded: text('Year established', { help: HIDE_HELP }),
       social: group('Social links', {
@@ -215,7 +205,6 @@ export const CONTENT = {
         designation: text('Designation'),
         signature: image('Signature image', { help: 'Transparent PNG of the signature, about 600 × 200 px.' }),
       }),
-      issuerAddress: strings('Issuer address lines'),
       accreditationCode: text('Accreditation code', { help: `Printed under the seals. ${HIDE_HELP}` }),
       seals: list('Seals and marks', {
         image: image('Image', { required: true, help: 'Square, transparent PNG. Only use marks you are licensed to use.' }),
@@ -273,8 +262,9 @@ export const CONTENT = {
     title: 'FAQs',
     section: 'Company',
     icon: 'ri-question-answer-line',
-    description: 'General and verification FAQs. Standard-specific FAQs are edited under Standards.',
+    description: 'About QELITE, general and verification FAQs. Standard-specific FAQs are edited under Standards.',
     fields: {
+      about: faqList('About QELITE', 'Shown on the About and FAQs pages, and read by Google and AI answer engines. Keep answers factual.'),
       general: faqList('General', 'Shown on the home page and the FAQs page.'),
       verification: faqList('Certificate verification', 'Shown on the Verify page and the FAQs page.'),
     },

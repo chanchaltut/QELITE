@@ -9,7 +9,7 @@ import { CertificateDocument, PAGE_W, PAGE_H } from '../components/certificate/C
 import QrCode from '../components/certificate/QrCode';
 import Guilloche from '../components/ui/Guilloche';
 import { CERTIFICATE } from '../data/certification';
-import { SITE, filled, fullAddress, hasPhone } from '../data/site';
+import { SITE, hasPhone } from '../data/site';
 import { STANDARDS } from '../data/standards';
 import { cycleDate } from '../../../shared/certificates.js';
 
@@ -171,7 +171,6 @@ function Specimen({ standard }) {
 
 function Closing({ page }) {
   const site = SITE.url.replace(/\/$/, '');
-  const address = fullAddress();
   return (
     <Sheet id="next-steps" className="relative overflow-hidden bg-white">
       <PageFrame folio={String(page)}>
@@ -207,7 +206,6 @@ function Closing({ page }) {
             <div className="flex gap-3"><dt className="w-[64px] text-[#4A586C]">Email</dt><dd className="font-semibold"><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd></div>
             <div className="flex gap-3"><dt className="w-[64px] text-[#4A586C]">Website</dt><dd className="font-semibold"><a href={site}>{site.replace(/^https?:\/\//, '')}</a></dd></div>
             {hasPhone() && <div className="flex gap-3"><dt className="w-[64px] text-[#4A586C]">Phone</dt><dd className="font-semibold">{SITE.phone.display}</dd></div>}
-            {filled(SITE.address?.street) && <div className="flex gap-3"><dt className="w-[64px] text-[#4A586C]">Office</dt><dd className="font-semibold">{address}</dd></div>}
           </dl>
         </div>
       </PageFrame>

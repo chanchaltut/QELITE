@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- QELITE share banner (1200 × 630). Rendered to public/og-image.jpg by
+     `npm run og-image` (scripts/build-og-image.mjs). Content is centred so the
+     square crop WhatsApp uses still shows the logo and the headline. -->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@500&display=swap" />
+<style>
+  :root { --navy: #0B1A2E; --navy-2: #12263F; --mint: #9DE5C8; --mint-2: #48EAB7; --emerald: #0E8064; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: var(--navy); }
+  body {
+    position: relative; font-family: Geist, Helvetica, Arial, sans-serif; color: #fff;
+    background:
+      radial-gradient(900px 520px at 50% 46%, rgba(72, 234, 183, 0.10), transparent 62%),
+      radial-gradient(700px 400px at 50% 120%, rgba(14, 128, 100, 0.22), transparent 70%),
+      linear-gradient(180deg, #0D1F36 0%, var(--navy) 55%, #08131F 100%);
+  }
+  .rosette { position: absolute; top: 50%; width: 760px; height: 760px; transform: translateY(-50%); color: rgba(157, 229, 200, 0.10); }
+  .rosette.left { left: -430px; }
+  .rosette.right { right: -430px; }
+  .frame { position: absolute; inset: 26px; border: 1px solid rgba(255, 255, 255, 0.16); }
+  .frame.inner { inset: 34px; border-color: rgba(157, 229, 200, 0.28); }
+  .corner { position: absolute; width: 30px; height: 30px; border-color: var(--mint); border-style: solid; }
+  .corner.tl { top: 34px; left: 34px; border-width: 2px 0 0 2px; }
+  .corner.tr { top: 34px; right: 34px; border-width: 2px 2px 0 0; }
+  .corner.bl { bottom: 34px; left: 34px; border-width: 0 0 2px 2px; }
+  .corner.br { bottom: 34px; right: 34px; border-width: 0 2px 2px 0; }
+  .micro { position: absolute; left: 70px; right: 70px; font: 500 7px/1 "Geist Mono", monospace; letter-spacing: 0.32em; color: rgba(157, 229, 200, 0.34); white-space: nowrap; overflow: hidden; text-align: center; }
+  .micro.top { top: 29px; }
+  .micro.bottom { bottom: 28px; }
+
+  main { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 96px; }
+  .logo { height: 96px; width: auto; display: block; }
+  .eyebrow { margin-top: 32px; display: flex; align-items: center; gap: 16px; font: 500 15px/1 "Geist Mono", monospace; letter-spacing: 0.28em; color: var(--mint); text-transform: uppercase; }
+  .eyebrow::before, .eyebrow::after { content: ""; width: 54px; height: 1px; background: linear-gradient(90deg, transparent, rgba(157, 229, 200, 0.7)); }
+  .eyebrow::after { transform: scaleX(-1); }
+  h1 { margin-top: 22px; font: 400 92px/1 "Instrument Serif", Georgia, serif; letter-spacing: -0.01em; }
+  h1 em { font-style: italic; color: var(--mint); }
+  .standards { margin-top: 36px; display: flex; gap: 10px; }
+  .standards span { padding: 9px 15px; border: 1px solid rgba(255, 255, 255, 0.2); border-radius: 999px; font: 500 15px/1 Geist, sans-serif; color: rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.04); }
+  .foot { position: absolute; left: 0; right: 0; bottom: 72px; display: flex; justify-content: center; align-items: center; gap: 18px; }
+  .pill { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px; background: var(--mint); color: var(--navy); font: 600 19px/1 Geist, sans-serif; letter-spacing: 0.01em; }
+  .pill svg { width: 18px; height: 18px; }
+  .note { font: 400 18px/1 Geist, sans-serif; color: rgba(255, 255, 255, 0.78); }
+  .note b { font-weight: 600; color: #fff; }
+</style>
+</head>
+<body>
+  <svg class="rosette left" viewBox="-230 -230 460 460" aria-hidden="true"><use href="#rosette" /></svg>
+  <svg class="rosette right" viewBox="-230 -230 460 460" aria-hidden="true"><use href="#rosette" /></svg>
+  <svg width="0" height="0" style="position:absolute">
+    <defs><g id="rosette" fill="none" stroke="currentColor" stroke-width="0.7"></g></defs>
+  </svg>
+
+  <div class="frame"></div>
+  <div class="frame inner"></div>
+  <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+  <p class="micro top" id="micro-top"></p>
+  <p class="micro bottom" id="micro-bottom"></p>
+
+  <main>
+    <img class="logo" src="../public/qeliteLogo.svg" alt="QELITE" />
+    <p class="eyebrow">ISO Certification Body · India</p>
+    <h1>Certification you can <em>verify.</em></h1>
+    <div class="standards">
+      <span>ISO 9001</span><span>ISO 14001</span><span>ISO 45001</span><span>ISO 22000</span><span>ISO/IEC 27001</span><span>ISO 13485</span>
+    </div>
+  </main>
+
+  <div class="foot">
+    <span class="pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z" /><path d="M8.5 12l2.5 2.5 4.5-5" /></svg>
+      www.qelite.in
+    </span>
+    <span class="note">Verify any certificate at <b>qelite.in/verify</b></span>
+  </div>
+
+  <script>
+    // Same rosette as the website and certificates (src/components/ui/Guilloche.jsx)
+    const g = document.getElementById('rosette');
+    const ns = 'http://www.w3.org/2000/svg';
+    const add = (tag, attrs) => { const el = document.createElementNS(ns, tag); Object.entries(attrs).forEach(([k, v]) => el.setAttribute(k, v)); g.appendChild(el); };
+    add('circle', { r: 226 });
+    add('circle', { r: 219, 'stroke-dasharray': '2 4' });
+    for (let i = 0; i < 36; i += 1) add('ellipse', { rx: 210, ry: 84, transform: `rotate(${i * 5})` });
+    for (let i = 0; i < 24; i += 1) add('ellipse', { rx: 118, ry: 46, transform: `rotate(${i * 7.5})` });
+    add('circle', { r: 44 });
+    add('circle', { r: 38, 'stroke-dasharray': '1.5 3' });
+    const micro = 'QELITE CERTIFICATION SERVICES · WWW.QELITE.IN · '.repeat(8);
+    document.getElementById('micro-top').textContent = micro;
+    document.getElementById('micro-bottom').textContent = micro;
+  </script>
+</body>
+</html>

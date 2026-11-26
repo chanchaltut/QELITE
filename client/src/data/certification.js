@@ -11,7 +11,6 @@ export const CERTIFICATE_DEFAULT = {
   assessedLine: 'Has been assessed and certified by {issuer}',
   propertyNote: 'This certificate is the property of QELITE and remains valid subject to satisfactory surveillance audits.',
   signatory: { name: '[Signatory name]', designation: 'Authorised Signatory', signature: '' },
-  issuerAddress: ['[Office address line 1]', '[City, State PIN, India]'],
   accreditationCode: '[Accreditation code]',
   seals: [],
   verifyNote: 'To check the validity of this certificate, scan the QR code or visit {site}/verify',

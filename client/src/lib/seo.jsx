@@ -62,7 +62,9 @@ export default function Seo(props) {
   const noindex = Boolean(page?.noindex || props.noindex);
 
   // The firm's name is added when it fits; otherwise the page's own words get the space
-  const branded = title ? `${title} | ${SITE.name}` : `${SITE.name} — ${SITE.tagline}`;
+  // Titles that already name the brand are not suffixed with it again
+  const named = title && title.toLowerCase().includes(String(SITE.name).toLowerCase());
+  const branded = title ? (named ? title : `${title} | ${SITE.name}`) : `${SITE.name} — ${SITE.tagline}`;
   const fullTitle = !title || branded.length <= TITLE_MAX ? branded : title;
   const url = absUrl(path);
   const share = image || SITE.ogImage || '/og-image.jpg';
@@ -75,6 +77,8 @@ export default function Seo(props) {
       <title>{fullTitle}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
+      {!noindex && <link rel="alternate" hrefLang="en-IN" href={url} />}
+      {!noindex && <link rel="alternate" hrefLang="x-default" href={url} />}
       <meta name="robots" content={noindex ? 'noindex, follow' : INDEX} />
 
       <meta property="og:type" content={type} />

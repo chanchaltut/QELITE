@@ -118,5 +118,19 @@ export const VERIFICATION_FAQS_DEFAULT = [
   { q: 'Is the register public?', a: 'Anyone with a certificate number can check it. To protect our clients, the register cannot be browsed or searched by company name.' },
 ];
 
+// Written for answer engines and brand searches ("what is QELITE", "best ISO certification
+// body in India", "how to verify a QELITE certificate"). Facts only: no rankings, ratings or
+// accreditation claims. The list of standards and the contact email are added in code
+// (src/lib/brand-faqs.js) so they never go stale.
+export const ABOUT_FAQS_DEFAULT = [
+  { q: 'What is QELITE?', a: 'QELITE (QELITE Certification Services, www.qelite.in) is a management system certification body. It audits organisations against ISO and industry standards, such as ISO 9001, ISO 14001, ISO 45001, ISO 22000, ISO/IEC 27001 and ISO 13485, and issues certificates that anyone can check on its online register at www.qelite.in/verify.' },
+  { q: 'Does QELITE certify organisations across India?', a: 'Yes. QELITE certifies organisations across India. Audits are carried out on site, and remotely where the standard allows.' },
+  { q: 'How do I verify a QELITE certificate?', a: 'Open www.qelite.in/verify and enter the certificate number exactly as printed, or scan the QR code on the certificate. The register shows whether the certificate is valid, suspended, withdrawn or expired. Spaces, slashes and hyphens in the number do not matter.' },
+  { q: 'How can I tell if a QELITE certificate is genuine?', a: 'Check it on the QELITE online register at www.qelite.in/verify. The register is the authoritative record: if the number is not found, or the details differ from the paper certificate, the certificate should not be relied on. Please report it to QELITE so it can be investigated.' },
+  { q: 'How do I get ISO certification from QELITE?', a: 'Send a quote request through www.qelite.in/contact with the standard, your headcount and your sites. QELITE replies with the audit days and a fixed fee for the whole three-year cycle. Certification is a two-stage audit, followed by an independent certification decision and annual surveillance audits.' },
+  { q: 'How do I choose the best ISO certification body in India?', a: 'Choose a body whose certificates your customers accept and can check. Ask whether certification decisions are made independently of the auditor, whether auditors know your sector, whether the fee for the full three-year cycle is agreed in writing, and whether every certificate can be verified online. QELITE works this way: independent certification decisions, sector-qualified auditors, written fixed fees for the full cycle, and a public online register with a QR code on every certificate.' },
+];
+
 export const GENERAL_FAQS = fromContent('faqs', 'general', GENERAL_FAQS_DEFAULT);
 export const VERIFICATION_FAQS = fromContent('faqs', 'verification', VERIFICATION_FAQS_DEFAULT);
+export const ABOUT_FAQS = fromContent('faqs', 'about', ABOUT_FAQS_DEFAULT);

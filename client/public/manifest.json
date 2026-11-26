@@ -1,7 +1,7 @@
 {
   "name": "QELITE — Management System Certification",
   "short_name": "QELITE",
-  "description": "ISO and management system certification, with online certificate verification.",
+  "description": "QELITE — ISO and management system certification body in India, with online certificate verification at qelite.in/verify.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FFFFFF",

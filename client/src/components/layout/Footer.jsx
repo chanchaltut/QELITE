@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { SITE, fullAddress, filled, hasPhone, hasWhatsapp, waLink } from '../../data/site';
+import { SITE, filled, hasPhone, hasWhatsapp, waLink } from '../../data/site';
 import { STANDARDS, FEATURED_STANDARDS } from '../../data/standards';
 import Logo from '../ui/Logo';
 import Guilloche from '../ui/Guilloche';
@@ -33,7 +33,6 @@ const FLink = ({ to, children }) => (
 export default function Footer() {
   const now = useNow();
   const list = (FEATURED_STANDARDS.length ? FEATURED_STANDARDS : STANDARDS).slice(0, 7);
-  const a = SITE.address || {};
   return (
     <footer className="on-dark relative isolate overflow-hidden bg-ink-950 text-white">
       <Guilloche className="pointer-events-none absolute -left-60 top-10 -z-10 h-[40rem] w-[40rem] text-white/[0.04]" />
@@ -56,16 +55,6 @@ export default function Footer() {
           <Logo tone="light" />
           <p className="mt-6 max-w-sm text-[0.9375rem] leading-relaxed text-white/70">{SITE.description}</p>
           <ul className="mt-6 space-y-3 text-[0.9375rem] text-white/80">
-            {filled(a.street) && (
-              <li className="flex gap-3">
-                <i className="ri-map-pin-line mt-0.5 text-seal" />
-                {filled(a.mapUrl) ? (
-                  <a href={a.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-white hover:underline">{fullAddress()}</a>
-                ) : (
-                  <span>{fullAddress()}</span>
-                )}
-              </li>
-            )}
             {hasPhone() && (
               <li className="flex gap-3">
                 <i className="ri-phone-line mt-0.5 text-seal" />

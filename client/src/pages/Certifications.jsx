@@ -23,8 +23,8 @@ export default function Certifications() {
   return (
     <>
       <Seo
-        title="Certification Programmes — ISO & Industry Standards"
-        description={`${SITE.name} certifies to ${STANDARDS.slice(0, 6).map((s) => s.code.split(':')[0]).join(', ')} and more. Fixed fees for the full three-year cycle, and every certificate verifiable online.`}
+        title="ISO Certification Programmes in India"
+        description={`${SITE.name} certifies to ${STANDARDS.slice(0, 6).map((s) => s.code.split(':')[0]).join(', ')} and more across India. Fixed fees for the full three-year cycle, and every certificate verifiable online.`}
         path="/certifications"
         jsonLd={[
           breadcrumbLd(crumbs),

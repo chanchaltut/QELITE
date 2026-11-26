@@ -17,7 +17,10 @@ const json = (status, error) =>
 
 export async function onRequest({ request, env }) {
   const origin = String(env.API_ORIGIN || '').trim().replace(/\/+$/, '');
-  if (!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(`${origin}/`)) return json(503, 'The website is not connected to its API yet (API_ORIGIN is not set).');
+  if (!origin) return json(503, 'The website is not connected to its API yet (API_ORIGIN is not set for the live site).');
+  if (!/^(https:\/\/|http:\/\/(localhost|127\.0\.0\.1)[:/])/.test(`${origin}/`)) {
+    return json(503, `API_ORIGIN must be the full Render address starting with https:// (it is set to "${origin.slice(0, 80)}").`);
+  }
 
   const url = new URL(request.url);
   const headers = new Headers(request.headers);

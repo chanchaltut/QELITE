@@ -24,6 +24,7 @@ export function createApp() {
     if (proxyKey && sent && ip && /^[0-9A-Fa-f:.]{2,45}$/.test(ip)
       && crypto.timingSafeEqual(proxyKey, crypto.createHash('sha256').update(sent).digest())) {
       Object.defineProperty(req, 'ip', { value: ip, configurable: true, enumerable: true });
+      req.visitorIpTrusted = true;
     }
     next();
   });
@@ -48,7 +49,9 @@ export function createApp() {
 
   app.get('/api/health', (req, res) => {
     const db = mongoose.connection.readyState === 1;
-    res.status(db ? 200 : 503).json({ ok: db, db: db ? 'connected' : 'disconnected' });
+    // Whether the website's forwarding passed a valid PROXY_SECRET (never the value itself)
+    const proxy = req.visitorIpTrusted ? 'trusted' : !req.get('X-QE-Proxy-Key') ? 'no-secret-sent' : !proxyKey ? 'secret-not-set-on-api' : 'secret-mismatch';
+    res.status(db ? 200 : 503).json({ ok: db, db: db ? 'connected' : 'disconnected', proxy });
   });
 
   app.use('/api/public', publicRouter);

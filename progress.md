@@ -103,7 +103,7 @@ Steps 1–4 use accounts under the client's email. The client creates each accou
 - [ ] Delete the test certificate.
 
 ### 6. Before handing over
-- [ ] Keep the API awake: an UptimeRobot monitor on `<render-url>/api/health` every 5 minutes, **or** Render Starter ($7/month). Otherwise a QR scan can take about 50 seconds after the API has been idle.
+- [x] Keep the API awake: UptimeRobot monitor on `https://qelite-api.onrender.com/api/health` every 5 minutes (set up 27 Nov on the client's UptimeRobot account, email alerts on). Render Starter ($7/month) is the paid alternative.
 - [ ] Optional: Resend (email alerts for new quotes). See `docs/SETUP_GUIDE.md` step 7.
 - [ ] Connect the domain `qelite.in` in Vercel. If the address ever changes, update it in three places: Vercel domains, Admin → Site settings → Website address, and `SITE_URL` on Render.
 - [ ] Create the client's own Owner login in Admin → Users, and give him `docs/ADMIN_GUIDE.md`.

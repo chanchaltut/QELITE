@@ -31,9 +31,14 @@ export async function api(path, { method = 'GET', body, timeout = 60000 } = {}) 
   }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path !== '/auth/login') onUnauthorized();
-  if (!res.ok || data.ok === false) throw new ApiError(data.error || `Request failed (${res.status}).`, res.status, data);
+  if (!res.ok || data.ok === false) throw new ApiError(data.error || failureMessage(res.status), res.status, data);
   return data;
 }
+
+const failureMessage = (status) =>
+  [502, 503, 504].includes(status)
+    ? 'The server is waking up after a quiet spell. Please wait a minute and try again.'
+    : `Request failed (${status}).`;
 
 export const downloadUrl = (path) => `${BASE}/api${path}`;
 
@@ -91,7 +96,7 @@ export async function uploadCertificatePdf(id, file) {
   }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401) onUnauthorized();
-  if (!res.ok || data.ok === false) throw new ApiError(data.error || `Upload failed (${res.status}).`, res.status, data);
+  if (!res.ok || data.ok === false) throw new ApiError(data.error || failureMessage(res.status).replace("Request failed", "Upload failed"), res.status, data);
   return data;
 }
 

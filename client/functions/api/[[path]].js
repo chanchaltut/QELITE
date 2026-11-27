@@ -31,18 +31,29 @@ export async function onRequest({ request, env }) {
   headers.set('x-forwarded-host', url.host);
   headers.set('x-forwarded-proto', 'https');
 
-  const hasBody = !['GET', 'HEAD'].includes(request.method);
-  try {
-    const res = await fetch(`${origin}${url.pathname}${url.search}`, {
-      method: request.method,
-      headers,
-      body: hasBody ? request.body : undefined,
-      redirect: 'manual',
-    });
-    // Status, body and headers (including Set-Cookie) pass through unchanged
-    return new Response(res.body, res);
-  } catch {
-    // Render's free plan sleeps when idle; the first request after a pause can fail or be slow
-    return json(502, 'The server is waking up. Please try again in a minute.');
+  // Buffered so the request can be sent again while Render wakes up (API bodies are at most ~10 MB)
+  const body = ['GET', 'HEAD'].includes(request.method) ? undefined : await request.arrayBuffer();
+  const target = `${origin}${url.pathname}${url.search}`;
+  const deadline = Date.now() + WAKE_WAIT_MS;
+
+  for (let attempt = 0; ; attempt += 1) {
+    let res;
+    try {
+      res = await fetch(target, { method: request.method, headers, body, redirect: 'manual' });
+    } catch {
+      res = null;
+    }
+    // Render's free plan sleeps when idle. While it starts, Render's own edge answers 502/503/504
+    // with a non-JSON page, which means the API never saw the request, so sending it again is safe.
+    // Errors from the API itself are always JSON and pass straight through.
+    const waking = !res || (WAKE_STATUSES.has(res.status) && !String(res.headers.get('content-type')).includes('json'));
+    if (!waking) return new Response(res.body, res); // status, body and headers (incl. Set-Cookie) unchanged
+    if (Date.now() + RETRY_MS[Math.min(attempt, RETRY_MS.length - 1)] > deadline) break;
+    await new Promise((r) => setTimeout(r, RETRY_MS[Math.min(attempt, RETRY_MS.length - 1)]));
   }
+  return json(503, 'The server is waking up after a quiet spell. Please wait a minute and try again.');
 }
+
+const WAKE_STATUSES = new Set([502, 503, 504]);
+const WAKE_WAIT_MS = 50000; // the admin panel gives up after 60 s
+const RETRY_MS = [1500, 3000, 5000];

@@ -8,12 +8,26 @@ import { Accordion, PageHero, SectionHeading, useReveal } from '../components/ui
 import Guilloche from '../components/ui/Guilloche';
 import { CTABand } from '../components/Blocks';
 import { img } from '../lib/images';
+import { isPlaceholder } from '../lib/format';
 
 export default function About() {
   const ref = useReveal();
   const crumbs = [{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }];
   const story = (ABOUT.story || []).filter(Boolean);
   const faqs = brandFaqs();
+  // Leadership profiles as Person entries tied to the organisation (placeholders left out)
+  const real = (v) => typeof v === 'string' && v.trim() !== '' && !isPlaceholder(v);
+  const people = LEADERSHIP.filter((p) => real(p.name)).map((p) => ({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: p.name,
+    jobTitle: real(p.role) ? p.role : undefined,
+    description: real(p.bio) ? p.bio : undefined,
+    image: real(p.image) ? img(p.image, 700) : undefined,
+    sameAs: real(p.linkedin) ? [p.linkedin] : undefined,
+    worksFor: { '@id': `${SITE.url}/#organization` },
+    affiliation: { '@id': `${SITE.url}/#organization` },
+  }));
 
   return (
     <>
@@ -34,6 +48,7 @@ export default function About() {
             inLanguage: 'en-IN',
           },
           faqs.length ? faqLd(faqs) : null,
+          ...people,
         ]}
       />
       <PageHero crumbs={crumbs} eyebrow="About QELITE" title={ABOUT.heading} />
@@ -84,7 +99,7 @@ export default function About() {
               {LEADERSHIP.map((p) => (
                 <li key={p.name}>
                   <div className="media aspect-[4/5]">
-                    {p.image ? <img src={img(p.image, 700)} alt={p.name} loading="lazy" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-5xl text-ink-900/20"><i className="ri-user-3-line" /></div>}
+                    {p.image ? <img src={img(p.image, 700)} alt={`${p.name}${p.role ? `, ${p.role}` : ''}, ${SITE.name}`} loading="lazy" className="h-full w-full object-cover" /> : <div className="grid h-full place-items-center text-5xl text-ink-900/20"><i className="ri-user-3-line" /></div>}
                   </div>
                   <p className="mt-5 font-serif text-[1.75rem] leading-tight text-ink-900">{p.name}</p>
                   {p.role && <p className="text-sm font-medium text-brand-700">{p.role}</p>}

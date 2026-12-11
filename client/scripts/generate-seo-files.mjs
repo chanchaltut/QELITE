@@ -15,7 +15,7 @@ import { SITE } from '../src/data/site.js';
 import { PAGES } from './routes.mjs';
 import { pageOverride } from '../src/data/pages.js';
 import { STANDARDS } from '../src/data/standards.js';
-import { ABOUT, GENERAL_FAQS, VERIFICATION_FAQS, WHY_US } from '../src/data/content.js';
+import { ABOUT, GENERAL_FAQS, LEADERSHIP, VERIFICATION_FAQS, WHY_US } from '../src/data/content.js';
 import { ACCREDITATION } from '../src/data/certification.js';
 import { brandFaqs } from '../src/lib/brand-faqs.js';
 import { isPlaceholder } from '../src/lib/format.js';
@@ -93,6 +93,10 @@ const contact = [`- Email: ${SITE.email}`, `- Website: ${SITE.url}`, real(SITE.p
   .filter(Boolean)
   .join('\n');
 const intro = `> ${oneLine(SITE.description)}`;
+// People shown on the About page (only once real profiles are filled in)
+const people = LEADERSHIP.filter((p) => real(p.name))
+  .map((p) => `- ${p.name}${real(p.role) ? `, ${p.role}` : ''}, ${SITE.name}${real(p.bio) ? `: ${oneLine(p.bio)}` : ''}`)
+  .join('\n');
 const facts = `- Name: ${SITE.name}${real(SITE.legalName) ? ` (${SITE.legalName})` : ''}
 - What it does: management system certification (ISO and industry standards) and an online certificate register
 - Where: organisations across India; audits on site, and remotely where the standard allows
@@ -121,7 +125,7 @@ Certificate records are not listed here or anywhere on the site. To check a cert
 ## Certification programmes
 
 ${standardsList.join('\n')}
-
+${people ? `\n## People\n\n${people}\n` : ''}
 ## Contact
 
 ${contact}
@@ -162,6 +166,7 @@ ${story}
 ${real(ABOUT.mission) ? `\nMission: ${oneLine(ABOUT.mission)}\n` : ''}
 ${values ? `Values:\n${values}\n` : ''}
 ${why ? `How ${SITE.name} works:\n${why}\n` : ''}
+${people ? `Leadership:\n${people}\n` : ''}
 # Questions about ${SITE.name}
 
 ${faqBlock(brandFaqs())}

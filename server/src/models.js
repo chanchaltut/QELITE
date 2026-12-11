@@ -122,6 +122,8 @@ const certificateSchema = new Schema(
     address: { type: String, default: '', maxlength: 400 },
     standard: { type: String, required: true, maxlength: 60 },
     standardTitle: { type: String, default: '', maxlength: 120 },
+    // Key of one of the designs under Certificate design → Other certificate designs; blank = main design
+    design: { type: String, default: '', maxlength: 40 },
     scope: { type: String, required: true, maxlength: 1500 },
     // Dates are stored as YYYY-MM-DD strings: certificate dates have no time zone
     issueDate: { type: String, required: true },

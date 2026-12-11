@@ -25,7 +25,7 @@ export function StandardsStrip() {
               aria-hidden={i >= STANDARDS.length ? 'true' : undefined}
               className="group flex shrink-0 items-center gap-3 text-ink-900"
             >
-              <i className={`${s.icon} text-lg text-brand-600`} aria-hidden="true" />
+              <i className={`${s.icon || 'ri-medal-line'} text-lg text-brand-600`} aria-hidden="true" />
               <span className="code whitespace-nowrap text-[0.9375rem] font-medium group-hover:underline">{s.code}</span>
               <span className="whitespace-nowrap text-[0.8125rem] text-muted">{s.title}</span>
               <span className="ml-6 h-1 w-1 rounded-full bg-ink-900/25" aria-hidden="true" />
@@ -78,7 +78,7 @@ export function Programmes() {
             <Link key={s.slug} to={`/certifications/${s.slug}`} className="group relative flex flex-col rounded-card border border-line bg-paper p-6 transition-colors hover:border-ink-900 hover:bg-white sm:p-7">
               <div className="flex items-start justify-between gap-4">
                 <span className="grid h-11 w-11 place-items-center rounded-full bg-white text-xl text-brand-700 ring-1 ring-line transition-colors group-hover:bg-seal group-hover:text-ink-900 group-hover:ring-ink-900" aria-hidden="true">
-                  <i className={s.icon} />
+                  <i className={s.icon || 'ri-medal-line'} />
                 </span>
                 <span className="text-2xs font-semibold uppercase tracking-[0.14em] text-muted">{s.family}</span>
               </div>
@@ -127,7 +127,7 @@ export function Verification() {
             {steps.map((s, i) => (
               <li key={s.title} className="flex gap-5">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink-900 bg-white text-xl text-ink-900">
-                  <i className={s.icon} />
+                  <i className={s.icon || 'ri-medal-line'} />
                 </span>
                 <div>
                   <p className="text-xs font-semibold text-muted">Step {i + 1}</p>

@@ -11,6 +11,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import CertificateBackground from './CertificateBackground';
 import CertificateSeal from './CertificateSeal';
 import QrCode from './QrCode';
+import { certificateDesign } from './design';
 import { SITE } from '../../data/site';
 import { isPlaceholder } from '../../lib/format';
 import { img } from '../../lib/images';
@@ -35,7 +36,6 @@ export function useCertificateFonts() {
 }
 
 const NAVY = '#0B1A2E';
-const EMERALD = '#0A6B54';
 const serif = { fontFamily: '"EB Garamond", Garamond, "Times New Roman", serif' };
 const script = { fontFamily: '"Pinyon Script", "EB Garamond", cursive' };
 
@@ -60,14 +60,15 @@ function DateRow({ label, value }) {
 
 /**
  * @param cert      certificate record (number, title, organisation, address, standard, standardTitle, scope, dates…)
- * @param template  CERTIFICATE content (issuer, signatory, seals, notes…)
+ * @param template  CERTIFICATE content (issuer, signatory, seals, notes…); cert.design picks one of its other designs
  * @param siteUrl   https://www.qelite.in — used for the QR code and verification line
  * @param watermark optional diagonal overlay, e.g. "SPECIMEN" or "SUSPENDED"
  * @param qrHref    optional QR target, instead of this certificate's verification page
  * @param notice    optional line in the small print, e.g. for a specimen
  */
 export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref, notice }) {
-  const t = template || {};
+  const t = certificateDesign(template, cert.design);
+  const accent = t.accent;
   const issuer = t.issuer || 'QELITE Certification Services';
   const site = String(siteUrl || '').replace(/\/$/, '');
   const host = site.replace(/^https?:\/\//, '');
@@ -101,7 +102,7 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
     fit();
     document.fonts?.ready.then(fit);
     return () => { active = false; };
-  }, [cert.organisation, cert.address, cert.scope, cert.standard, cert.standardTitle, t.propertyNote, notice]);
+  }, [cert.organisation, cert.address, cert.scope, cert.standard, cert.standardTitle, t.propertyNote, t.requirementsLine, t.scopeLine, t.showLogo, notice]);
 
   return (
     <article
@@ -109,11 +110,15 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
       style={{ width: PAGE_W, height: PAGE_H }}
       aria-label={`${cert.title || 'Certificate'} ${cert.number || ''}`}
     >
-      <CertificateBackground />
+      {t.background ? (
+        <img src={img(t.background, 2480)} alt="" aria-hidden="true" crossOrigin="anonymous" className="absolute inset-0 h-full w-full object-cover" />
+      ) : (
+        <CertificateBackground accent={accent} />
+      )}
 
       {/* Content */}
       <div ref={contentRef} data-cert-layer="content" className="relative flex h-full flex-col px-[70px] pb-[46px] pt-[56px] text-center">
-        <img src="/qeliteLogoNavy.svg" alt={issuer} data-cert-part="logo" className="mx-auto h-[78px] w-auto" />
+        {t.showLogo ? <img src="/qeliteLogoNavy.svg" alt={issuer} data-cert-part="logo" className="mx-auto h-[78px] w-auto" /> : <div className="h-[78px]" aria-hidden="true" />}
 
         <div ref={bodyRef}>
         <h2 style={{ ...script, color: NAVY }} className="mt-4 text-[56px] leading-[1.1]">{cert.title || 'Certificate of Registration'}</h2>
@@ -125,18 +130,18 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
         <p style={serif} className="mt-4 text-[16.5px] leading-snug text-[#24344A]">
           {(t.assessedLine || 'Has been assessed and certified by {issuer}').replace('{issuer}', issuer)}
           <br />
-          as meeting the requirements of:
+          {t.requirementsLine || 'as meeting the requirements of:'}
         </p>
 
         <p style={{ ...serif, color: NAVY }} className="mt-3 text-[48px] font-bold leading-none">{cert.standard}</p>
-        {cert.standardTitle && <p style={{ ...serif, color: EMERALD }} className="mt-2 text-[21px] font-semibold leading-tight">({cert.standardTitle})</p>}
+        {cert.standardTitle && <p style={{ ...serif, color: accent }} className="mt-2 text-[21px] font-semibold leading-tight">({cert.standardTitle})</p>}
 
-        <p style={serif} className="mt-4 text-[15.5px] italic text-[#24344A]">for the following scope of activities:</p>
+        <p style={serif} className="mt-4 text-[15.5px] italic text-[#24344A]">{t.scopeLine || 'for the following scope of activities:'}</p>
         <p style={serif} className="mx-auto mt-1.5 max-w-[610px] text-balance text-[13.5px] font-bold uppercase leading-[1.35]">{cert.scope}</p>
 
         <p style={serif} className="mt-5 text-[17px] font-semibold">
           <span className="text-[13px] uppercase tracking-[0.14em] text-[#24344A]">Certificate No.</span>
-          <span className="mx-2.5 text-[#0A6B54]">::</span>
+          <span className="mx-2.5" style={{ color: accent }}>::</span>
           <span className="font-bold tracking-[0.03em]">{cert.number}</span>
         </p>
 
@@ -165,7 +170,7 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
 
           <div className="flex flex-col items-center">
             <div data-cert-part="seals" className="flex items-center gap-3">
-              <CertificateSeal standard={cert.standard} id={sealId} className="h-[112px] w-[112px]" />
+              {t.showSeal && <CertificateSeal standard={cert.standard} id={sealId} className="h-[112px] w-[112px]" color={accent} />}
               {seals.map((s) => (
                 <img key={s.image} src={img(s.image, 240)} alt={s.caption || ''} className="h-[88px] w-[88px] object-contain" crossOrigin="anonymous" />
               ))}
@@ -186,7 +191,7 @@ export function CertificateDocument({ cert, template, siteUrl, watermark, qrHref
         </div>
 
         {verifyLine && (
-          <p style={{ ...serif, color: EMERALD }} className="mt-2.5 text-[14px] font-semibold italic">{verifyLine}</p>
+          <p style={{ ...serif, color: accent }} className="mt-2.5 text-[14px] font-semibold italic">{verifyLine}</p>
         )}
         {t.footer && <p className="mx-auto mt-1 max-w-[620px] font-sans text-[8.25px] leading-[1.4] text-[#4A586C]">{t.footer}</p>}
         {notice && <p className="mx-auto mt-1 max-w-[620px] font-sans text-[8.25px] font-semibold leading-[1.4] text-[#A32A1E]">{notice}</p>}

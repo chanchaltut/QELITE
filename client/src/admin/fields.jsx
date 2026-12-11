@@ -3,6 +3,8 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { emptyValue } from '../../../shared/schema.js';
 import { uploadFile } from './api';
+import { useCertificateTemplate } from './useCertificateTemplate';
+import { designOptions } from '../components/certificate/design';
 
 // path → message, filled from server validation
 export const ErrorsContext = createContext({});
@@ -280,6 +282,7 @@ export function Field({ field, value, onChange, path }) {
       return (
         <fieldset className="rounded-card border border-line bg-paper/60 p-4 sm:p-5">
           <legend className="px-1 text-sm font-semibold text-ink-900">{field.label}</legend>
+          {field.help && <p className="-mt-1 mb-4 text-xs leading-relaxed text-muted">{field.help}</p>}
           <Fields fields={field.fields} value={value || {}} onChange={onChange} path={path} />
         </fieldset>
       );
@@ -317,7 +320,7 @@ function Control({ field, value, onChange }) {
     case 'select':
       return (
         <select value={value ?? ''} onChange={(e) => onChange(e.target.value)} className="input max-w-md">
-          {!field.required && <option value="">—</option>}
+          {!field.required && <option value="">{field.placeholder || '—'}</option>}
           {field.options.map(optionPair).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
         </select>
       );
@@ -329,6 +332,9 @@ function Control({ field, value, onChange }) {
       return <StringsInput field={field} value={value} onChange={onChange} />;
     case 'paragraphs':
       return <ParagraphsInput value={value} onChange={onChange} />;
+    case 'text':
+      if (field.designRef) return <DesignSelect value={value} onChange={onChange} />;
+      return <TextInput field={field} value={value} onChange={onChange} />;
     case 'icon':
       return (
         <div className="flex items-center gap-3">
@@ -339,6 +345,23 @@ function Control({ field, value, onChange }) {
     default:
       return <TextInput field={field} value={value} onChange={onChange} />;
   }
+}
+
+/** Picks one of the designs saved under Certificate design → Other certificate designs. */
+export function DesignSelect({ value, onChange, className = 'input max-w-md' }) {
+  const { template } = useCertificateTemplate();
+  const options = designOptions(template);
+  const missing = value && !options.some((o) => o.key === value);
+  return (
+    <>
+      <select value={value ?? ''} onChange={(e) => onChange(e.target.value)} className={className}>
+        <option value="">Main design</option>
+        {options.map((o) => <option key={o.key} value={o.key}>{o.name}</option>)}
+        {missing && <option value={value}>{value} (not found)</option>}
+      </select>
+      {missing && <p className="mt-1.5 text-xs font-semibold text-red-700"><i className="ri-error-warning-line" /> No saved design has the ID “{value}”, so the main design is used.</p>}
+    </>
+  );
 }
 
 export function Fields({ fields, value, onChange, path = '' }) {

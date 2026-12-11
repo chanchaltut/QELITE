@@ -36,6 +36,7 @@ const toAdmin = (c, today = todayIST()) => ({
   address: c.address,
   standard: c.standard,
   standardTitle: c.standardTitle,
+  design: c.design || '',
   scope: c.scope,
   issueDate: c.issueDate,
   surveillance1: c.surveillance1,
@@ -146,9 +147,9 @@ certificatesRouter.get(
   asyncRoute(async (req, res) => {
     const items = await Certificate.find(listFilter(req.query)).sort({ createdAt: -1 }).limit(20000).lean();
     const today = todayIST();
-    const header = ['Certificate number', 'Title', 'Organisation', 'Address', 'Standard', 'Standard name', 'Scope', 'Initial registration', 'First surveillance', 'Second surveillance', 'Expiry', 'Status', 'PDF uploaded', 'Times verified', 'Last verified', 'Internal notes'];
+    const header = ['Certificate number', 'Title', 'Organisation', 'Address', 'Standard', 'Standard name', 'Certificate design', 'Scope', 'Initial registration', 'First surveillance', 'Second surveillance', 'Expiry', 'Status', 'PDF uploaded', 'Times verified', 'Last verified', 'Internal notes'];
     const rows = items.map((c) => [
-      c.number, c.title, c.organisation, c.address, c.standard, c.standardTitle, c.scope, c.issueDate, c.surveillance1, c.surveillance2, c.expiryDate,
+      c.number, c.title, c.organisation, c.address, c.standard, c.standardTitle, c.design || 'main', c.scope, c.issueDate, c.surveillance1, c.surveillance2, c.expiryDate,
       effectiveStatus(c, today), c.file?.size ? 'Yes' : 'No', c.verifyCount || 0, c.lastVerifiedAt ? c.lastVerifiedAt.toISOString() : '', c.remarks,
     ]);
     const csv = [header, ...rows].map((r) => r.map(csvCell).join(',')).join('\r\n');

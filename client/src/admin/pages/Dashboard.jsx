@@ -12,7 +12,7 @@ const TYPE_LABELS = { quotes: 'Quote requests', enquiries: 'Enquiries', reports:
 const QUICK = [
   ['/admin/certificates/new', 'Add a certificate', 'ri-add-circle-line'],
   ['/admin/content/certificate', 'Certificate design & signatory', 'ri-award-line'],
-  ['/admin/content/standards', 'Edit standards', 'ri-medal-line'],
+  ['/admin/content/standards', 'Add or edit standards', 'ri-medal-line'],
   ['/admin/content/home', 'Edit the home page', 'ri-home-4-line'],
   ['/admin/content/settings', 'Contact details & announcement bar', 'ri-megaphone-line'],
 ];

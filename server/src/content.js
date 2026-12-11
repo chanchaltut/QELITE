@@ -28,6 +28,15 @@ export async function ensureContent(defaults) {
       return gaps;
     };
     const filled = [...new Set([...add(doc.draft), ...add(doc.published)])];
+    // Standards saved before "Certificates for this standard" existed get the built-in settings of the same slug
+    if (doc.key === 'standards') {
+      const builtIn = new Map((defaults.standards.items || []).map((s) => [s.slug, s.certificate]));
+      const addCertificate = (value) => (Array.isArray(value?.items) ? value.items : [])
+        .filter((item) => item && typeof item === 'object' && item.certificate === undefined && builtIn.get(item.slug))
+        .map((item) => { item.certificate = { ...builtIn.get(item.slug) }; return item.slug; });
+      const slugs = [...new Set([...addCertificate(doc.draft), ...addCertificate(doc.published)])];
+      if (slugs.length) filled.push(`certificate settings for ${slugs.length} standard${slugs.length === 1 ? '' : 's'}`);
+    }
     if (!filled.length) continue;
     doc.markModified('draft');
     doc.markModified('published');

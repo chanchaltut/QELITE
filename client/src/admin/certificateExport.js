@@ -160,6 +160,7 @@ export async function downloadDocx(page, { cert, template, issuer, host, email, 
   await whenReady(page);
   const t = template || {};
   const sig = t.signatory || {};
+  const accent = String(t.accent || `#${EMERALD}`).replace('#', '');
   const fontEmbedCSS = await fontCss(page);
 
   // Background: the security paper, frame and any status watermark, without the wording
@@ -191,22 +192,22 @@ export async function downloadDocx(page, { cert, template, issuer, host, email, 
   ].filter(([, v]) => v);
 
   const body = [
-    logo ? para(picture(logo)) : para(run(issuer, { px: 28, bold: true })),
+    logo ? para(picture(logo)) : t.showLogo === false ? para(run(' ', { px: 50 })) : para(run(issuer, { px: 28, bold: true })),
     para(run(cert.title || 'Certificate of Registration', { px: 44, italics: true }), { before: 14 }),
     para(run('This is to certify that', { px: 16.5, italics: true, color: INK }), { before: 12 }),
     para(run(cert.organisation || '', { px: 30, bold: true, caps: true }), { before: 6, indent: measure(620) }),
     real(cert.address) ? para(lines(cert.address, { px: 12.5, bold: true, caps: true, color: INK }), { before: 4 }) : null,
     para([
       run((t.assessedLine || 'Has been assessed and certified by {issuer}').replace('{issuer}', issuer), { px: 16.5, color: INK }),
-      new TextRun({ ...runOptions('as meeting the requirements of:', { px: 16.5, color: INK }), break: 1 }),
+      new TextRun({ ...runOptions(t.requirementsLine || 'as meeting the requirements of:', { px: 16.5, color: INK }), break: 1 }),
     ], { before: 14 }),
     para(run(cert.standard || '', { px: 46, bold: true }), { before: 12 }),
-    real(cert.standardTitle) ? para(run(`(${cert.standardTitle})`, { px: 21, bold: true, color: EMERALD }), { before: 4 }) : null,
-    para(run('for the following scope of activities:', { px: 15.5, italics: true, color: INK }), { before: 14 }),
+    real(cert.standardTitle) ? para(run(`(${cert.standardTitle})`, { px: 21, bold: true, color: accent }), { before: 4 }) : null,
+    para(run(t.scopeLine || 'for the following scope of activities:', { px: 15.5, italics: true, color: INK }), { before: 14 }),
     para(lines(cert.scope, { px: 13.5, bold: true, caps: true }), { before: 4, indent: measure(610) }),
     para([
       run('Certificate No.', { px: 13, caps: true, color: INK, spacing: 28 }),
-      run('  ::  ', { px: 17, bold: true, color: EMERALD }),
+      run('  ::  ', { px: 17, bold: true, color: accent }),
       run(cert.number || '', { px: 17, bold: true }),
     ], { before: 16 }),
     ...dates.map(([label, value], i) =>
@@ -252,7 +253,7 @@ export async function downloadDocx(page, { cert, template, issuer, host, email, 
       borders: NO_BORDERS,
       rows: [new TableRow({ children: [cell(signatory, colWidths[0]), cell(sealCell, colWidths[1]), cell(qrCell, colWidths[2])] })],
     }),
-    verifyLine ? para(run(verifyLine, { px: 14, bold: true, italics: true, color: EMERALD }), { before: 8 }) : null,
+    verifyLine ? para(run(verifyLine, { px: 14, bold: true, italics: true, color: accent }), { before: 8 }) : null,
     real(t.footer) ? para(run(t.footer, { px: 8.5, color: MUTED, font: SANS }), { before: 3 }) : null,
   ].filter(Boolean);
 

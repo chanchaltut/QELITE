@@ -5,13 +5,14 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { CertificateDocument, PAGE_W } from '../components/certificate/CertificateDocument';
 import { SITE } from '../data/site';
+import { certificateDesign } from '../components/certificate/design';
 
 export default function CertificateDownloads({ cert, template, siteUrl, watermark = '', notice = '', disabled = false, disabledHint = '', className = '' }) {
   const [job, setJob] = useState(''); // '' | 'pdf' | 'docx'
   const [error, setError] = useState('');
   const pageRef = useRef(null);
 
-  const t = template || {};
+  const t = certificateDesign(template, cert?.design);
   const issuer = t.issuer || SITE.legalName || 'QELITE Certification Services';
   const site = String(siteUrl || SITE.url).replace(/\/$/, '');
   const host = site.replace(/^https?:\/\//, '');

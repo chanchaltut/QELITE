@@ -73,7 +73,7 @@ export default function ContentEditor() {
       const r = await api(`/admin/content/${key}`, { method: 'PUT', body: { data, version: doc.version } });
       setDoc(r);
       setData(JSON.parse(JSON.stringify(r.draft)));
-      if (key === 'certificate' || key === 'settings') resetCertificateTemplate();
+      if (['certificate', 'settings', 'standards'].includes(key)) resetCertificateTemplate();
       setState((s) => ({
         ...s,
         saving: false,

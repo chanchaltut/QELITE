@@ -4,16 +4,23 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api, downloadUrl, formatDateTime, uploadCertificatePdf } from '../api';
 import { useAdmin } from '../AdminApp';
 import { PageTitle, Notice, Loading, Card } from '../ui';
-import { STANDARDS_ALL } from '../../data/standards';
-import { CERT_FIELDS, STATUS_INFO, cycleDate, effectiveStatus, lookupKey } from '../../../../shared/certificates.js';
+import { CERT_FIELDS, STATUS_INFO, cycleDates, cycleYears, effectiveStatus, lookupKey } from '../../../../shared/certificates.js';
 import { CertificateDocument, CertificateFrame, useCertificateFonts } from '../../components/certificate/CertificateDocument';
 import { useCertificateTemplate } from '../useCertificateTemplate';
 import { StatusBadge } from './Certificates';
 import CertificateDownloads from '../CertificateDownloads';
+import { DesignSelect } from '../fields';
+import { designOptions } from '../../components/certificate/design';
 
 const BLANK = {
-  number: '', title: '', organisation: '', address: '', standard: '', standardTitle: '', scope: '',
+  number: '', title: '', organisation: '', address: '', standard: '', standardTitle: '', design: '', scope: '',
   issueDate: '', surveillance1: '', surveillance2: '', expiryDate: '', status: 'valid', remarks: '',
+};
+
+const CYCLE_TEXT = {
+  1: 'A one-year certificate: no surveillance audits, re-certification due the day before the first anniversary.',
+  2: 'Surveillance in year 1 and re-certification in year 2, each due the day before the anniversary.',
+  3: 'Surveillance in years 1 and 2 and re-certification in year 3, each due the day before the anniversary.',
 };
 
 const STATUS_HELP = {
@@ -43,7 +50,7 @@ export default function CertificateForm() {
   const isNew = !id || id === 'new';
   const navigate = useNavigate();
   const { user, setDirty } = useAdmin();
-  const { template, siteUrl } = useCertificateTemplate();
+  const { template, siteUrl, standards } = useCertificateTemplate();
   useCertificateFonts();
 
   const [saved, setSaved] = useState(null); // the record as stored
@@ -54,13 +61,20 @@ export default function CertificateForm() {
   const [upload, setUpload] = useState({ busy: false, error: '' });
   const fileRef = useRef(null);
 
-  const titles = (template.titles || []).filter(Boolean);
-  const standardOptions = STANDARDS_ALL.filter((s) => s.code);
+  const standardOptions = (standards || []).filter((s) => s?.code);
+  const titles = [...new Set([
+    ...(template.titles || []),
+    ...standardOptions.map((s) => s.certificate?.title),
+    ...designOptions(template).map((d) => d.title),
+  ].filter(Boolean))];
+  // The standard picked on this certificate, if it is in the Standards list
+  const standardFor = (code) => standardOptions.find((s) => s.code === code);
+  const years = cycleYears(standardFor(form.standard)?.certificate?.cycle);
 
   useEffect(() => {
     if (isNew) {
       setSaved(null);
-      setForm({ ...BLANK, title: titles[0] || 'Certificate of Registration' });
+      setForm({ ...BLANK, title: (template.titles || []).find(Boolean) || 'Certificate of Registration' });
       setState({ loading: false, saving: false, error: '', message: '' });
       return;
     }
@@ -89,25 +103,38 @@ export default function CertificateForm() {
     const value = e.target.value;
     setForm((f) => {
       const next = { ...f, [key]: value };
-      if (key === 'issueDate' && autoDates && value) {
-        next.surveillance1 = cycleDate(value, 1);
-        next.surveillance2 = cycleDate(value, 2);
-        next.expiryDate = cycleDate(value, 3);
-      }
+      if (key === 'issueDate' && autoDates && value) Object.assign(next, cycleDates(value, years));
       return next;
     });
     if (['surveillance1', 'surveillance2', 'expiryDate'].includes(key)) setAutoDates(false);
     if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
   };
 
+  // Picking a standard also brings in its certificate settings (admin → Standards → Certificates for this standard)
   const pickStandard = (e) => {
-    const s = standardOptions.find((o) => o.code === e.target.value);
-    setForm((f) => ({ ...f, standard: s ? s.code : f.standard, standardTitle: s ? s.title : f.standardTitle }));
+    const s = standardFor(e.target.value);
+    if (!s) return;
+    const own = s.certificate || {};
+    setForm((f) => {
+      const next = { ...f, standard: s.code, standardTitle: s.title, design: own.design || '' };
+      const title = own.title || designOptions(template).find((d) => d.key === own.design)?.title;
+      if (title) next.title = title;
+      const prefix = String(own.numberPrefix || '').trim().toUpperCase();
+      if (prefix && (!f.number.trim() || /^[A-Z0-9-]{1,12}\/$/.test(f.number.trim().toUpperCase()))) next.number = `${prefix}/`;
+      if (autoDates && f.issueDate) Object.assign(next, cycleDates(f.issueDate, cycleYears(own.cycle)));
+      return next;
+    });
+  };
+
+  const pickDesign = (key) => {
+    const title = designOptions(template).find((d) => d.key === key)?.title;
+    setForm((f) => ({ ...f, design: key, ...(title ? { title } : {}) }));
+    if (errors.design) setErrors((er) => ({ ...er, design: undefined }));
   };
 
   const recalc = () => {
     if (!form.issueDate) return;
-    setForm((f) => ({ ...f, surveillance1: cycleDate(f.issueDate, 1), surveillance2: cycleDate(f.issueDate, 2), expiryDate: cycleDate(f.issueDate, 3) }));
+    setForm((f) => ({ ...f, ...cycleDates(f.issueDate, years) }));
   };
 
   const save = async (e) => {
@@ -233,10 +260,14 @@ export default function CertificateForm() {
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               <label className="block sm:col-span-2">
                 <span className="mb-1.5 block text-sm font-semibold text-ink-900">Pick a standard</span>
-                <select value={standardOptions.some((s) => s.code === form.standard) ? form.standard : ''} onChange={pickStandard} className="input max-w-md">
+                <select value={standardFor(form.standard) ? form.standard : ''} onChange={pickStandard} className="input max-w-md">
                   <option value="">— Choose, or type below —</option>
-                  {standardOptions.map((s) => <option key={s.slug} value={s.code}>{s.code} — {s.title}</option>)}
+                  {standardOptions.map((s, i) => <option key={`${s.slug}-${i}`} value={s.code}>{s.code} — {s.title}{s.visible === false ? ' (hidden on website)' : ''}</option>)}
                 </select>
+                <span className="mt-1.5 block text-xs leading-relaxed text-muted">
+                  Fills in the standard name, certificate design, title and number prefix set for it. Standard not listed?{' '}
+                  <Link to="/admin/content/standards" className="font-semibold text-ink-900 underline">Add it under Standards</Link>; it can be used here as soon as it is saved.
+                </span>
               </label>
               <Label name="standard" errors={errors} hint="e.g. ISO 9001:2015">
                 <input value={form.standard} onChange={set('standard')} className="input code" />
@@ -244,6 +275,11 @@ export default function CertificateForm() {
               <Label name="standardTitle" errors={errors} hint="Shown in brackets, e.g. Quality Management System">
                 <input value={form.standardTitle} onChange={set('standardTitle')} className="input" />
               </Label>
+              <div className="sm:col-span-2">
+                <Label name="design" errors={errors} hint={<>How this certificate looks: colour, artwork, wording, signatory and marks. <Link to="/admin/content/certificate" className="underline">Add or edit designs</Link>.</>}>
+                  <DesignSelect value={form.design} onChange={pickDesign} />
+                </Label>
+              </div>
               <div className="sm:col-span-2">
                 <Label name="scope" errors={errors} hint="The activities covered, as printed on the certificate.">
                   <textarea rows={4} value={form.scope} onChange={set('scope')} className="input" />
@@ -257,7 +293,7 @@ export default function CertificateForm() {
               <h2 className="font-semibold text-ink-900">Certification cycle</h2>
               <button type="button" onClick={recalc} disabled={!form.issueDate} className="btn-outline btn-sm"><i className="ri-calculator-line" /> Calculate from registration date</button>
             </div>
-            <p className="mt-1 text-xs text-muted">Surveillance in years 1 and 2 and re-certification in year 3, each due the day before the anniversary.{autoDates ? ' Filled in automatically when you enter the registration date.' : ''}</p>
+            <p className="mt-1 text-xs text-muted">{CYCLE_TEXT[years]}{autoDates ? ' Filled in automatically when you enter the registration date.' : ''}</p>
             <div className="mt-5 grid gap-5 sm:grid-cols-2">
               {['issueDate', 'surveillance1', 'surveillance2', 'expiryDate'].map((k) => (
                 <Label key={k} name={k} errors={errors}>

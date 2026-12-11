@@ -49,16 +49,22 @@ function MicroLine({ x, y, length, rotate = 0 }) {
   );
 }
 
-function CornerMark({ x, y, rotate }) {
+/** "#0A6B54" → "rgba(10, 107, 84, 0.07)" */
+const tint = (hex, alpha) => {
+  const n = parseInt(String(hex).replace('#', ''), 16);
+  return Number.isNaN(n) ? `rgba(10, 107, 84, ${alpha})` : `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+};
+
+function CornerMark({ x, y, rotate, accent }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${rotate})`}>
       <path d="M0 0H44V1.6H1.6V44H0Z" fill={NAVY} />
-      <path d="M6 6H28V6.7H6.7V28H6Z" fill={EMERALD} />
+      <path d="M6 6H28V6.7H6.7V28H6Z" fill={accent} />
     </g>
   );
 }
 
-export default function CertificateBackground() {
+export default function CertificateBackground({ accent = EMERALD }) {
   const inset = 22;
   const microInset = 27;
   return (
@@ -66,7 +72,7 @@ export default function CertificateBackground() {
       <div className="absolute inset-0 bg-white" />
 
       {/* Central rosette and the QELITE mark as a low-opacity watermark */}
-      <div className="absolute left-1/2 top-[50.5%] h-[690px] w-[690px] -translate-x-1/2 -translate-y-1/2" style={{ color: 'rgba(10, 107, 84, 0.07)' }}>
+      <div className="absolute left-1/2 top-[50.5%] h-[690px] w-[690px] -translate-x-1/2 -translate-y-1/2" style={{ color: tint(accent, 0.07) }}>
         <Guilloche className="h-full w-full" strokeWidth={0.45} />
       </div>
       <img
@@ -84,7 +90,7 @@ export default function CertificateBackground() {
         </defs>
 
         {/* Engraved corner line work, kept inside the frame */}
-        <g fill="none" stroke={EMERALD} strokeWidth="0.3" opacity="0.26" clipPath="url(#certificate-inner)">
+        <g fill="none" stroke={accent} strokeWidth="0.3" opacity="0.26" clipPath="url(#certificate-inner)">
           <path d={FAN_TOP} />
           <path d={FAN_BOTTOM} />
         </g>
@@ -97,12 +103,12 @@ export default function CertificateBackground() {
           <MicroLine x={microInset - 1} y={microInset + 5} length={H - microInset * 2 - 8} rotate={90} />
           <MicroLine x={W - microInset + 1} y={H - microInset - 3} length={H - microInset * 2 - 8} rotate={-90} />
         </g>
-        <rect x={inset + 9} y={inset + 9} width={W - (inset + 9) * 2} height={H - (inset + 9) * 2} fill="none" stroke={EMERALD} strokeWidth="0.6" />
+        <rect x={inset + 9} y={inset + 9} width={W - (inset + 9) * 2} height={H - (inset + 9) * 2} fill="none" stroke={accent} strokeWidth="0.6" />
 
-        <CornerMark x={inset + 9} y={inset + 9} rotate={0} />
-        <CornerMark x={W - inset - 9} y={inset + 9} rotate={90} />
-        <CornerMark x={W - inset - 9} y={H - inset - 9} rotate={180} />
-        <CornerMark x={inset + 9} y={H - inset - 9} rotate={-90} />
+        <CornerMark x={inset + 9} y={inset + 9} rotate={0} accent={accent} />
+        <CornerMark x={W - inset - 9} y={inset + 9} rotate={90} accent={accent} />
+        <CornerMark x={W - inset - 9} y={H - inset - 9} rotate={180} accent={accent} />
+        <CornerMark x={inset + 9} y={H - inset - 9} rotate={-90} accent={accent} />
       </svg>
     </div>
   );

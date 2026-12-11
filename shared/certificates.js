@@ -70,6 +70,7 @@ export const CERT_FIELDS = {
   address: { label: 'Address', max: 400 },
   standard: { label: 'Standard', required: true, max: 60 },
   standardTitle: { label: 'Standard name', max: 120 },
+  design: { label: 'Certificate design', max: 40 },
   scope: { label: 'Scope of certification', required: true, max: 1500 },
   issueDate: { label: 'Date of initial registration', required: true, date: true },
   surveillance1: { label: 'First surveillance audit on or before', date: true },
@@ -109,6 +110,7 @@ export function validateCertificate(cert) {
     if (def.date && !isIsoDate(value)) errors.push({ path: key, message: `${def.label} must be a valid date` });
     if (def.options && !def.options.includes(value)) errors.push({ path: key, message: `${def.label} has an unknown value` });
   });
+  if (cert.design && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(cert.design)) errors.push({ path: 'design', message: 'Certificate design is not a valid design ID' });
   if (cert.number && lookupKey(cert.number).length < 4) errors.push({ path: 'number', message: 'Certificate number must contain at least 4 letters or digits' });
   if (isIsoDate(cert.issueDate) && isIsoDate(cert.expiryDate) && cert.expiryDate <= cert.issueDate) {
     errors.push({ path: 'expiryDate', message: 'Expiry must be after the date of initial registration' });
@@ -118,6 +120,18 @@ export function validateCertificate(cert) {
 
 /** The fields a visitor may see after a successful lookup. */
 export const PUBLIC_CERT_FIELDS = [
-  'number', 'title', 'organisation', 'address', 'standard', 'standardTitle', 'scope',
+  'number', 'title', 'organisation', 'address', 'standard', 'standardTitle', 'design', 'scope',
   'issueDate', 'surveillance1', 'surveillance2', 'expiryDate',
 ];
+
+/** Years in a standard's certification cycle (its "cycle" setting; blank means 3). */
+export const cycleYears = (cycle) => (['1', '2', '3'].includes(String(cycle)) ? Number(cycle) : 3);
+
+/** Surveillance and expiry dates for a cycle of `years` starting on `issueDate`. */
+export function cycleDates(issueDate, years = 3) {
+  return {
+    surveillance1: years > 1 ? cycleDate(issueDate, 1) : '',
+    surveillance2: years > 2 ? cycleDate(issueDate, 2) : '',
+    expiryDate: cycleDate(issueDate, years),
+  };
+}

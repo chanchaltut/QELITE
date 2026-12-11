@@ -37,7 +37,23 @@ const HIDE_HELP = 'Leave blank to hide.';
 
 export const STANDARD_FAMILIES = [
   'Quality', 'Environment', 'Health & Safety', 'Food Safety', 'Information & IT',
-  'Medical Devices', 'Energy', 'Business Continuity', 'Product Compliance', 'Social & Governance',
+  'Medical Devices', 'Energy', 'Business Continuity', 'Product Compliance', 'Social & Governance', 'Other',
+];
+
+/** Colours a certificate design can use for its accent (headings, frame, seal). */
+export const CERTIFICATE_ACCENTS = [
+  ['emerald', 'QELITE emerald'],
+  ['blue', 'Royal blue'],
+  ['teal', 'Teal'],
+  ['maroon', 'Maroon'],
+  ['gold', 'Antique gold'],
+  ['slate', 'Slate grey'],
+];
+
+/** Certification cycle a standard's certificates follow. Blank means 3 years. */
+export const CERTIFICATE_CYCLES = [
+  ['2', '2 years, one surveillance audit in year 1'],
+  ['1', '1 year, no surveillance audits'],
 ];
 export const PAGE_PATHS = [
   '/', '/verify', '/certifications', '/accreditation', '/about', '/contact', '/faqs', '/privacy-policy', '/terms-conditions',
@@ -170,7 +186,7 @@ export const CONTENT = {
     title: 'Standards',
     section: 'Certification',
     icon: 'ri-medal-line',
-    description: 'Every certification programme, its page and its FAQs. Turn off “Show on website” to hide one.',
+    description: 'Every certification programme: its page, its FAQs and its certificate settings. Use “Add standard” for a new one; it can be used in the certificate register as soon as it is saved, and appears on the website after Publish. Turn off “Show on website” to hide one.',
     fields: {
       items: list('Standards', {
         code: text('Standard', { required: true, max: 40, help: 'e.g. ISO 9001:2015' }),
@@ -186,6 +202,12 @@ export const CONTENT = {
         benefits: strings('Benefits'),
         focus: strings('What the audit looks at'),
         faqs: faqList('FAQs'),
+        certificate: group('Certificates for this standard', {
+          design: text('Certificate design', { max: 40, designRef: true, help: 'Which design new certificates for this standard use. Add designs under Certificate design → Other certificate designs.' }),
+          title: text('Certificate title', { max: 80, help: 'e.g. Certificate of Compliance. Leave blank to use the first title in Certificate design.' }),
+          numberPrefix: text('Certificate number prefix', { max: 12, help: 'e.g. QMS. A new certificate for this standard starts with “QMS/”.' }),
+          cycle: select('Certification cycle', CERTIFICATE_CYCLES, { placeholder: '3 years, surveillance audits in years 1 and 2 (usual)', help: 'Used to fill in the audit and expiry dates.' }),
+        }, { help: 'Used when a certificate for this standard is added in the certificate register.' }),
       }, { itemLabel: 'code', addLabel: 'Add standard' }),
     },
   },
@@ -194,11 +216,13 @@ export const CONTENT = {
     title: 'Certificate design',
     section: 'Certification',
     icon: 'ri-award-line',
-    description: 'The wording, signatory and seals printed on every certificate QELITE generates.',
+    description: 'The main certificate design (wording, signatory, seals), plus other designs for standards whose certificates need a different look, wording, signatory or accreditation.',
     fields: {
       issuer: text('Issued by (as printed)', { required: true, max: 120, help: 'e.g. QELITE Certification Services' }),
       titles: strings('Certificate titles to choose from', { help: 'e.g. Certificate of Registration, Certificate of Compliance' }),
       assessedLine: text('Assessment sentence', { required: true, max: 160, help: '{issuer} is replaced with the name above.' }),
+      requirementsLine: text('Line before the standard', { max: 120, help: 'e.g. as meeting the requirements of:' }),
+      scopeLine: text('Line before the scope', { max: 120, help: 'e.g. for the following scope of activities:' }),
       propertyNote: textarea('Validity note', { max: 300 }),
       signatory: group('Signatory', {
         name: text('Name', { help: HIDE_HELP }),
@@ -213,6 +237,40 @@ export const CONTENT = {
       verifyNote: text('Verification line', { max: 160, help: '{site} is replaced with the website address.' }),
       footer: textarea('Small print', { max: 600 }),
       showQr: toggle('Print a verification QR code'),
+      designs: list('Other certificate designs', {
+        name: text('Design name', { required: true, max: 60, help: 'For your reference, e.g. Food safety certificates.' }),
+        key: text('Design ID', { required: true, max: 40, slug: true, unique: true, help: 'Short code that links standards and certificates to this design, e.g. food-safety. Changing it unlinks them.' }),
+        accent: select('Accent colour', CERTIFICATE_ACCENTS, { required: true }),
+        background: image('Background artwork', { help: `Optional. A full A4 portrait image (2480 × 3508 px) made by your designer, which replaces the QELITE security background. The wording is printed on top, so keep the middle of the artwork plain. Leave blank to keep the QELITE security background.` }),
+        logo: select('Logo at the top', [['show', 'QELITE logo'], ['hide', 'No logo (the artwork already has one)']], { required: true }),
+        seal: select('QELITE round seal', [['show', 'Show'], ['hide', 'Hide']], { required: true }),
+        title: text('Certificate title', { max: 80, help: 'Filled in when this design is picked on a certificate, unless the standard has its own title. Leave blank to keep the title as it is.' }),
+        assessedLine: text('Assessment sentence', { max: 160, help: '{issuer} is replaced with the issuer name.' }),
+        requirementsLine: text('Line before the standard', { max: 120 }),
+        scopeLine: text('Line before the scope', { max: 120 }),
+        propertyNote: textarea('Validity note', { max: 300 }),
+        signatory: group('Signatory', {
+          name: text('Name'),
+          designation: text('Designation'),
+          signature: image('Signature image', { help: 'Transparent PNG of the signature, about 600 × 200 px.' }),
+        }),
+        marks: select('Accreditation code, seals and marks', [
+          ['same', 'Same as the main design'],
+          ['own', 'Use the ones below'],
+          ['none', 'None'],
+        ], { required: true, help: 'Choose “Use the ones below” when this standard has a different accreditation, or “None” when it has none.' }),
+        accreditationCode: text('Accreditation code'),
+        seals: list('Seals and marks', {
+          image: image('Image', { required: true, help: 'Square, transparent PNG. Only use marks you are licensed to use.' }),
+          caption: text('Caption'),
+        }, { itemLabel: 'caption', max: 4 }),
+        verifyNote: text('Verification line', { max: 160, help: '{site} is replaced with the website address.' }),
+        footer: textarea('Small print', { max: 600 }),
+      }, {
+        itemLabel: 'name',
+        addLabel: 'Add a design',
+        help: 'A design changes the look or wording of certificates for some standards. Any text you leave blank is taken from the main design above. Link a design to a standard under Standards → Certificates for this standard, or pick it on a certificate.',
+      }),
     },
   },
 

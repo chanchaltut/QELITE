@@ -19,6 +19,13 @@ Everything moves to accounts under the client's new email. **Vercel is replaced 
 - [ ] Test: `/api/health` through the site (`https://www.qelite.in/api/health`), admin sign-in, publish → live, test certificate, contact form.
 - [ ] Then shut down mine: old Render service, old Vercel project, old Atlas cluster, `qelite-api` key on my Cloudinary. Search Console / Bing verified on the client's Google account.
 
+## 11 December 2026: new standards and certificate designs from the admin panel
+- **Standards → Add standard** already existed; a new standard can now be used in *Add certificate* as soon as it is saved (the form reads the saved drafts, not the published site). New "Other" family; standards without an icon get a default.
+- **Standards → Certificates for this standard:** design, certificate title, number prefix (fills `PREFIX/` on a new certificate) and certification cycle (3, 2 or 1 years; drives the audit dates). The 13 built-in standards carry the portfolio prefixes (QMS, EMS…); on the live database these fields start blank, so fill them in there.
+- **Certificate design → Other certificate designs:** named designs (ID, accent colour, optional A4 background artwork, logo/seal on or off, wording, signatory, accreditation code and marks: same / own / none). Blank fields come from the main design. Each certificate stores its design ID (`design`, also in the public lookup and CSV export). Main design gains *Line before the standard* / *Line before the scope*.
+- Resolution logic: `client/src/components/certificate/design.js`. Used by the preview, Print, Word and PDF downloads, the Verify page and the portfolio.
+- Tested locally on a throwaway database: design + new standard + certificate saved through the API, form/editor screenshots, PDF and Word downloads.
+
 ## 27 November 2026: live on the client's accounts
 - `www.qelite.in` runs on the client's Cloudflare Worker `qelite` (static assets + `/api` forwarding), API on the client's Render `https://qelite-api.onrender.com`, database copied to the client's Atlas (`qelite`), images on the client's Cloudinary, contact alerts via the client's Resend (domain verified), mail for `contact@qelite.in` via ImprovMX.
 - Verified: all pages, 404, redirects (http→https, qelite.in→www, ?cert kept), SEO files, `/api/health` = connected + `proxy: trusted`, per-visitor rate limits.

@@ -9,6 +9,8 @@ export const CERTIFICATE_DEFAULT = {
   issuer: 'QELITE Certification Services',
   titles: ['Certificate of Registration', 'Certificate of Compliance'],
   assessedLine: 'Has been assessed and certified by {issuer}',
+  requirementsLine: 'as meeting the requirements of:',
+  scopeLine: 'for the following scope of activities:',
   propertyNote: 'This certificate is the property of QELITE and remains valid subject to satisfactory surveillance audits.',
   signatory: { name: '[Signatory name]', designation: 'Authorised Signatory', signature: '' },
   accreditationCode: '[Accreditation code]',
@@ -17,11 +19,19 @@ export const CERTIFICATE_DEFAULT = {
   footer:
     'This certificate is issued by QELITE Certification Services and remains its property. It must be returned on request. The current status of this certificate can be confirmed at any time on the QELITE online register; the register is the authoritative record.',
   showQr: true,
+  // Other designs (admin → Certificate design → Other certificate designs); see components/certificate/design.js
+  designs: [],
 };
 
 const SEAL_SHAPE = [{ image: '', caption: '' }];
+const DESIGN_SHAPE = [{
+  name: '', key: '', accent: 'emerald', background: '', logo: 'show', seal: 'show', title: '',
+  assessedLine: '', requirementsLine: '', scopeLine: '', propertyNote: '',
+  signatory: { name: '', designation: '', signature: '' },
+  marks: 'same', accreditationCode: '', seals: SEAL_SHAPE, verifyNote: '', footer: '',
+}];
 
-export const CERTIFICATE = fromContent('certificate', null, { ...CERTIFICATE_DEFAULT, seals: SEAL_SHAPE });
+export const CERTIFICATE = fromContent('certificate', null, { ...CERTIFICATE_DEFAULT, seals: SEAL_SHAPE, designs: DESIGN_SHAPE });
 
 export const ACCREDITATION_DEFAULT = {
   intro:

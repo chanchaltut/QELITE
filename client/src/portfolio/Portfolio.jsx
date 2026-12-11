@@ -11,7 +11,7 @@ import Guilloche from '../components/ui/Guilloche';
 import { CERTIFICATE } from '../data/certification';
 import { SITE, hasPhone } from '../data/site';
 import { STANDARDS } from '../data/standards';
-import { cycleDate } from '../../../shared/certificates.js';
+import { cycleDates, cycleYears } from '../../../shared/certificates.js';
 
 const NAVY = '#0B1A2E';
 const EMERALD = '#0A6B54';
@@ -146,19 +146,20 @@ function Index() {
 
 function Specimen({ standard }) {
   const extra = SPECIMENS[standard.slug] || { prefix: 'CRT', scope: 'The certified scope of activities appears here.' };
+  // The standard's own certificate settings (admin → Standards) come first
+  const own = standard.certificate || {};
   const site = SITE.url.replace(/\/$/, '');
   const cert = {
-    number: `${extra.prefix}/26Q00000`,
-    title: extra.title || 'Certificate of Registration',
+    number: `${own.numberPrefix || extra.prefix}/26Q00000`,
+    title: own.title || extra.title || 'Certificate of Registration',
+    design: own.design || '',
     organisation: 'Your Organisation Name',
     address: 'Registered address of the organisation\nCity, State – PIN Code, India',
     standard: standard.code,
     standardTitle: standard.title,
     scope: extra.scope,
     issueDate: ISSUE_DATE,
-    surveillance1: cycleDate(ISSUE_DATE, 1),
-    surveillance2: cycleDate(ISSUE_DATE, 2),
-    expiryDate: cycleDate(ISSUE_DATE, 3),
+    ...cycleDates(ISSUE_DATE, cycleYears(own.cycle)),
   };
   return (
     <Sheet id={standard.slug} className="overflow-hidden">

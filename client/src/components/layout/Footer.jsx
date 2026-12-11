@@ -88,7 +88,7 @@ export default function Footer() {
                 aria-label={s.label}
                 className="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white transition-colors hover:border-seal hover:bg-seal hover:text-ink-900"
               >
-                <i className={s.icon} />
+                <i className={s.icon || 'ri-medal-line'} />
               </a>
             ))}
           </div>
